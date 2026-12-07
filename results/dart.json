@@ -1,6 +1,6 @@
 {
   "lang": "dart",
-  "measuredAt": "2026-12-07T08:44:21.206Z",
+  "measuredAt": "2026-12-07T08:48:46.889Z",
   "files": [
     {
       "file": "0ac4b940171de90b9ef393e4291fdd0fc5e9e53b-main.wasm",
@@ -70,13 +70,13 @@
     }
   },
   "compile": {
-    "seconds": 6.17
+    "seconds": 7.79
   },
   "latency": {
-    "firstMs": 19.196,
-    "p50Ms": 2.094,
-    "p95Ms": 3.139,
-    "meanMs": 2.35,
+    "firstMs": 18.782,
+    "p50Ms": 2.76,
+    "p95Ms": 3.772,
+    "meanMs": 2.885,
     "samples": 200
   },
   "check": "ok"

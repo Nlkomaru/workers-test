@@ -1,6 +1,6 @@
 {
   "lang": "zig",
-  "measuredAt": "2026-12-07T08:44:19.169Z",
+  "measuredAt": "2026-12-07T08:49:05.397Z",
   "files": [
     {
       "file": "923482d98515a46943305614bd88e411d0ababe6-worker.wasm",
@@ -46,13 +46,13 @@
     }
   },
   "compile": {
-    "seconds": 4.84
+    "seconds": 3.66
   },
   "latency": {
-    "firstMs": 18.414,
-    "p50Ms": 2.036,
-    "p95Ms": 4.32,
-    "meanMs": 4.832,
+    "firstMs": 18.529,
+    "p50Ms": 2.156,
+    "p95Ms": 2.865,
+    "meanMs": 2.223,
     "samples": 200
   },
   "check": "ok"
