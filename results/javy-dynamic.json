@@ -1,0 +1,65 @@
+{
+  "lang": "javy-dynamic",
+  "measuredAt": "2026-12-07T08:32:23.304Z",
+  "files": [
+    {
+      "file": "21143e644b38c1fedabc94f6da80be3f89042d3a-plugin.wasm",
+      "kind": "wasm",
+      "raw": 1336255,
+      "gzip": 508878
+    },
+    {
+      "file": "50a962f58e9600c5e0423cee455917ea55aa59ce-main.wasm",
+      "kind": "wasm",
+      "raw": 2497,
+      "gzip": 1736
+    },
+    {
+      "file": "index.js",
+      "kind": "js",
+      "raw": 3592,
+      "gzip": 1410
+    }
+  ],
+  "wasmRaw": 1338752,
+  "jsRaw": 3592,
+  "totalRaw": 1342344,
+  "totalGzip": 512024,
+  "cloc": {
+    "files": 4,
+    "blank": 1,
+    "comment": 4,
+    "code": 29,
+    "languages": {
+      "Bourne Shell": {
+        "files": 2,
+        "blank": 0,
+        "comment": 4,
+        "code": 15
+      },
+      "JavaScript": {
+        "files": 1,
+        "blank": 1,
+        "comment": 0,
+        "code": 12
+      },
+      "TOML": {
+        "files": 1,
+        "blank": 0,
+        "comment": 0,
+        "code": 2
+      }
+    }
+  },
+  "compile": {
+    "seconds": 8.57
+  },
+  "latency": {
+    "firstMs": 41.465,
+    "p50Ms": 4.239,
+    "p95Ms": 6.964,
+    "meanMs": 4.558,
+    "samples": 200
+  },
+  "check": "ok"
+}

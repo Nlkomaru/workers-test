@@ -1,6 +1,6 @@
 {
   "lang": "assemblyscript",
-  "measuredAt": "2026-12-07T08:12:33.389Z",
+  "measuredAt": "2026-12-07T08:32:05.552Z",
   "files": [
     {
       "file": "3d24d49a799cef0a7dbc081ff2c2ff4036aa96e9-hello.wasm",
@@ -46,13 +46,13 @@
     }
   },
   "compile": {
-    "seconds": 2.72
+    "seconds": 2.47
   },
   "latency": {
-    "firstMs": 17.612,
-    "p50Ms": 2.025,
-    "p95Ms": 4.495,
-    "meanMs": 2.373,
+    "firstMs": 12.887,
+    "p50Ms": 2.178,
+    "p95Ms": 3.426,
+    "meanMs": 2.292,
     "samples": 200
   },
   "check": "ok"

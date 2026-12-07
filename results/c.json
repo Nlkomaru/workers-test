@@ -1,6 +1,6 @@
 {
   "lang": "c",
-  "measuredAt": "2026-12-07T08:12:35.055Z",
+  "measuredAt": "2026-12-07T08:32:13.485Z",
   "files": [
     {
       "file": "a1833bec664416f2b35b15312a6aee9feb1e8c24-hello.wasm",
@@ -46,13 +46,13 @@
     }
   },
   "compile": {
-    "seconds": 2.86
+    "seconds": 4.34
   },
   "latency": {
-    "firstMs": 15.322,
-    "p50Ms": 1.871,
-    "p95Ms": 2.809,
-    "meanMs": 2.012,
+    "firstMs": 14.705,
+    "p50Ms": 2.623,
+    "p95Ms": 3.744,
+    "meanMs": 2.8,
     "samples": 200
   },
   "check": "ok"

@@ -1,0 +1,71 @@
+{
+  "lang": "csharp-minimal",
+  "measuredAt": "2026-12-07T08:34:04.822Z",
+  "files": [
+    {
+      "file": "aef61a4df03da16187ae15057d2ca150da679c20-app.wasm",
+      "kind": "wasm",
+      "raw": 1459941,
+      "gzip": 556006
+    },
+    {
+      "file": "index.js",
+      "kind": "js",
+      "raw": 2260,
+      "gzip": 963
+    }
+  ],
+  "wasmRaw": 1459941,
+  "jsRaw": 2260,
+  "totalRaw": 1462201,
+  "totalGzip": 556969,
+  "cloc": {
+    "files": 6,
+    "blank": 27,
+    "comment": 20,
+    "code": 238,
+    "languages": {
+      "C#": {
+        "files": 1,
+        "blank": 12,
+        "comment": 6,
+        "code": 101
+      },
+      "JavaScript": {
+        "files": 1,
+        "blank": 3,
+        "comment": 2,
+        "code": 52
+      },
+      "MSBuild script": {
+        "files": 1,
+        "blank": 6,
+        "comment": 3,
+        "code": 35
+      },
+      "Bourne Shell": {
+        "files": 2,
+        "blank": 6,
+        "comment": 6,
+        "code": 28
+      },
+      "XML": {
+        "files": 1,
+        "blank": 0,
+        "comment": 3,
+        "code": 22
+      }
+    }
+  },
+  "compile": {
+    "seconds": 58.95
+  },
+  "latency": {
+    "firstMs": 53.54,
+    "p50Ms": 2.581,
+    "p95Ms": 3.668,
+    "meanMs": 2.767,
+    "samples": 200
+  },
+  "check": "ok"
+}
