@@ -1,0 +1,22 @@
+{
+  "lang": "swift-foundation",
+  "measuredAt": "2026-12-07T08:12:47.717Z",
+  "files": [
+    {
+      "file": "c5c0a8356a47735d965ce1e2e81f98be6d5633de-hello.wasm",
+      "kind": "wasm",
+      "raw": 7801547,
+      "gzip": 2907854
+    },
+    {
+      "file": "index.js",
+      "kind": "js",
+      "raw": 2185,
+      "gzip": 984
+    }
+  ],
+  "wasmRaw": 7801547,
+  "jsRaw": 2185,
+  "totalRaw": 7803732,
+  "totalGzip": 2908838
+}
