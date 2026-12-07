@@ -1,12 +1,26 @@
+use axum::{
+    body::Body,
+    extract::Query,
+    http::{header, StatusCode},
+    response::{IntoResponse, Response},
+    routing::get,
+    Json, Router,
+};
 use rand::RngExt;
-use serde::Serialize;
-use worker::*;
+use serde::{Deserialize, Serialize};
+use tower_service::Service;
+use worker::{event, Context, Env, HttpRequest};
 
 const MAX_SIDES: u32 = 1_000_000;
 
 #[derive(Serialize)]
 struct Hello {
     message: &'static str,
+}
+
+#[derive(Deserialize)]
+struct DiceQuery {
+    sides: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -20,35 +34,39 @@ struct Error {
     error: String,
 }
 
-#[event(fetch)]
-async fn fetch(req: Request, env: Env, _ctx: Context) -> Result<Response> {
+fn router() -> Router {
     Router::new()
-        .get("/hello", |_, _| Response::from_json(&Hello { message: "hello world" }))
-        .get("/dice", |req, _| dice(&req))
-        .get("/time", |_, _| {
-            let now = chrono::Utc::now().format("%Y-%m-%dT%H:%M:%S%.3fZ").to_string();
-            let mut res = Response::ok(now)?;
-            res.headers_mut().set("content-type", "text/plain; charset=utf-8")?;
-            Ok(res)
-        })
-        .run(req, env)
-        .await
+        .route("/hello", get(hello))
+        .route("/dice", get(dice))
+        .route("/time", get(time))
+        .fallback(|| async { StatusCode::NOT_FOUND })
 }
 
-fn dice(req: &Request) -> Result<Response> {
-    let url = req.url()?;
-    let sides = match url.query_pairs().find(|(k, _)| k == "sides") {
+#[event(fetch)]
+async fn fetch(req: HttpRequest, _env: Env, _ctx: Context) -> worker::Result<Response<Body>> {
+    Ok(router().call(req).await?)
+}
+
+async fn hello() -> Json<Hello> {
+    Json(Hello { message: "hello world" })
+}
+
+async fn dice(Query(q): Query<DiceQuery>) -> Response {
+    let sides = match q.sides.as_deref() {
         None => 6,
-        Some((_, v)) => match v.parse::<u32>() {
+        Some(v) => match v.parse::<u32>() {
             Ok(n) if (1..=MAX_SIDES).contains(&n) && !v.starts_with('+') => n,
             _ => {
-                return Ok(Response::from_json(&Error {
-                    error: format!("sides must be an integer in 1..={MAX_SIDES}"),
-                })?
-                .with_status(400))
+                let error = format!("sides must be an integer in 1..={MAX_SIDES}");
+                return (StatusCode::BAD_REQUEST, Json(Error { error })).into_response();
             }
         },
     };
     let value = rand::rng().random_range(1..=sides);
-    Response::from_json(&Dice { sides, value })
+    Json(Dice { sides, value }).into_response()
+}
+
+async fn time() -> impl IntoResponse {
+    let now = chrono::Utc::now().format("%Y-%m-%dT%H:%M:%S%.3fZ").to_string();
+    ([(header::CONTENT_TYPE, "text/plain; charset=utf-8")], now)
 }

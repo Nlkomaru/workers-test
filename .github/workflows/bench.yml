@@ -58,9 +58,9 @@ jobs:
         with:
           cache: true
 
-      # GHC's wasm toolchain and the Swift SDK need several GB; drop unused preinstalled SDKs first
+      # GHC's wasm toolchain needs several GB; drop unused preinstalled SDKs first
       - name: Free disk space
-        if: contains(fromJSON('["haskell","swift"]'), matrix.variant)
+        if: matrix.variant == 'haskell'
         run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
 
       - name: Setup toolchain
@@ -107,7 +107,10 @@ jobs:
           merge-multiple: true
 
       - name: Update README table
-        run: bun scripts/report.mjs
+        run: |
+          # Drop results of variants that were removed while the matrix ran
+          for f in results/*.json; do v="$(basename "$f" .json)"; [ -d "langs/$v" ] || rm -f "$f"; done
+          bun scripts/report.mjs
 
       - name: Commit results
         run: |
