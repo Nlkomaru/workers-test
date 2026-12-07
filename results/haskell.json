@@ -1,0 +1,22 @@
+{
+  "lang": "haskell",
+  "measuredAt": "2026-12-07T08:14:48.903Z",
+  "files": [
+    {
+      "file": "fad599754b77c606a43fa4666d9e620387260ec5-hello.wasm",
+      "kind": "wasm",
+      "raw": 1536916,
+      "gzip": 613809
+    },
+    {
+      "file": "index.js",
+      "kind": "js",
+      "raw": 7067,
+      "gzip": 2242
+    }
+  ],
+  "wasmRaw": 1536916,
+  "jsRaw": 7067,
+  "totalRaw": 1543983,
+  "totalGzip": 616051
+}
