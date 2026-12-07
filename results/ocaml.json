@@ -1,0 +1,22 @@
+{
+  "lang": "ocaml",
+  "measuredAt": "2026-12-07T08:09:46.494Z",
+  "files": [
+    {
+      "file": "e956b762deac3fe05b140a2c13727e7187f6ca7b-hello.wasm",
+      "kind": "wasm",
+      "raw": 107523,
+      "gzip": 41891
+    },
+    {
+      "file": "index.js",
+      "kind": "js",
+      "raw": 31924,
+      "gzip": 8964
+    }
+  ],
+  "wasmRaw": 107523,
+  "jsRaw": 31924,
+  "totalRaw": 139447,
+  "totalGzip": 50855
+}
