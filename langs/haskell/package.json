@@ -7,6 +7,7 @@
   },
   "devDependencies": {
     "cf": "catalog:",
+    "workers-hs": "github:Ojoxux/workers-hs#627d3d67d6470a396081cff85eaa4025a63ca8a1&path:/runtime",
     "wrangler": "catalog:"
   }
 }

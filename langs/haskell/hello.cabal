@@ -9,14 +9,16 @@ executable hello
   default-language: GHC2021
   build-depends:
     , aeson
-    , bytestring
-    , http-types
-    , network-uri
-    , random
-    , time
     , base
-    , ghc-experimental
+    , bytestring
+    , entropy
+    , http-types
+    , random
     , text
+    , time
+    , wai
+    , wai-handler-cloudflare
   ghc-options:
-    -Wall -O2 -no-hs-main -optl-mexec-model=reactor
-    "-optl-Wl,--export=hs_init,--export=handle"
+    -Wall -O2
+    -- WASI reactor: the workers-hs runtime calls _initialize, then workerMain.
+    -no-hs-main -optl-mexec-model=reactor

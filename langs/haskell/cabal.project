@@ -1,2 +1,13 @@
 packages: .
 index-state: 2026-12-07T07:55:54Z
+
+-- workers-hs v0.1.2: WAI handler for Workers, plus the shims/patched packages
+-- it needs for wasm32-wasi (network, entropy, ...).
+import: https://raw.githubusercontent.com/Ojoxux/workers-hs/v0.1.2/workers-hs.project
+
+-- workers-hs targets GHC 9.12. Its vendored/source-repo packages (cborg,
+-- persistent-d1, ...) are part of the solve even though this app does not use
+-- them, and their upper bounds exclude GHC 9.14's boot packages. Relax those
+-- bounds and keep the installed boot packages instead of rebuilding them.
+allow-newer: all:base, all:ghc-prim, all:template-haskell, all:text, all:binary, all:containers
+constraints: containers installed, text installed, binary installed, parsec installed, bytestring installed, time installed
