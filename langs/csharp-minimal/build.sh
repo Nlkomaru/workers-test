@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Build the C# worker (bare NativeAOT-LLVM reactor, wasi-wasm) into dist/.
+set -euo pipefail
+cd "$(dirname "$0")"
+
+# Versions must match setup.sh.
+DOTNET_VERSION=10.0.404
+WASI_SDK_VERSION=29.0
+export WASI_SDK_PATH="${WASI_SDK_PATH:-$HOME/.cache/wasi-sdk/wasi-sdk-${WASI_SDK_VERSION}-x86_64-linux}"
+if [ ! -d "$WASI_SDK_PATH/share/wasi-sysroot" ] || ! mise where "dotnet@${DOTNET_VERSION}" >/dev/null 2>&1; then
+  ./setup.sh
+fi
+export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+# The host may lack libicu (e.g. NixOS); the SDK itself runs fine without it.
+export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
+
+mise exec "dotnet@${DOTNET_VERSION}" -- dotnet publish HelloCsharpMinimal.csproj -c Release
+
+rm -rf dist && mkdir dist
+cp index.js dist/
+cp bin/Release/net10.0/wasi-wasm/publish/HelloCsharpMinimal.wasm dist/app.wasm
+../../scripts/opt-wasm.sh dist

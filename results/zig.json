@@ -1,0 +1,22 @@
+{
+  "lang": "zig",
+  "measuredAt": "2026-12-07T07:55:36.477Z",
+  "files": [
+    {
+      "file": "3eaa238eb79ee6ce9ce8f1ce6e212f3c1f225178-worker.wasm",
+      "kind": "wasm",
+      "raw": 7664,
+      "gzip": 3770
+    },
+    {
+      "file": "index.js",
+      "kind": "js",
+      "raw": 94133,
+      "gzip": 18675
+    }
+  ],
+  "wasmRaw": 7664,
+  "jsRaw": 94133,
+  "totalRaw": 101797,
+  "totalGzip": 22445
+}

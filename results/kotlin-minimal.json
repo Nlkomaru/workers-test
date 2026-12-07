@@ -1,0 +1,28 @@
+{
+  "lang": "kotlin-minimal",
+  "measuredAt": "2026-12-07T07:54:32.108Z",
+  "files": [
+    {
+      "file": "71b14c47c8c7a38b20bb213c76c1bfa9d29172a4-hello.wasm",
+      "kind": "wasm",
+      "raw": 144,
+      "gzip": 151
+    },
+    {
+      "file": "b1b186890a1cb1068a0aeaf17bfd36184c41b463-js-string-helper.wasm",
+      "kind": "wasm",
+      "raw": 51,
+      "gzip": 71
+    },
+    {
+      "file": "index.js",
+      "kind": "js",
+      "raw": 4566,
+      "gzip": 1598
+    }
+  ],
+  "wasmRaw": 195,
+  "jsRaw": 4566,
+  "totalRaw": 4761,
+  "totalGzip": 1820
+}

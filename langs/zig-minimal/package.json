@@ -1,0 +1,12 @@
+{
+  "name": "hello-zig-minimal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "./build.sh && cf build"
+  },
+  "devDependencies": {
+    "cf": "catalog:",
+    "wrangler": "catalog:"
+  }
+}

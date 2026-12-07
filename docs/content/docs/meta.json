@@ -1,0 +1,9 @@
+{
+    "title": "Workers Wasm Size",
+    "pages": [
+        "---[ChartBar]ベンチマーク---",
+        "index",
+        "---[FlaskConical]計測---",
+        "methodology"
+    ]
+}

@@ -1,0 +1,30 @@
+---
+title: 計測方法
+description: バンドルサイズ、コード行数、コンパイル時間、レイテンシの計測方法
+---
+
+## 対象の Worker
+
+`langs/<variant>/` の各 Worker は、すべてのリクエストに `{"message":"hello world"}` を `content-type: application/json` で返します。
+JSON の文字列は wasm の中で、その言語の標準ライブラリ (または事実上の標準) のシリアライザで組み立てます。
+JS 側は wasm を呼び出してレスポンスを返すだけの薄いグルーです。
+
+同じ言語でも構成の違うもの (`rust` と `rust-minimal` など) は別の variant として計測します。
+
+## wasm の最適化
+
+各言語のツールチェーンが出力した `.wasm` には、共通で `wasm-opt -Oz --strip-debug --strip-producers` (binaryen) をかけます (`scripts/opt-wasm.sh`)。
+言語ごとに必要な機能フラグだけを `WASM_OPT_FLAGS` で追加します。
+
+## 指標
+
+| 指標 | 計測方法 |
+|------|----------|
+| バンドルサイズ | `cf build` が出力したアップロード用のバンドル (`.cloudflare/output/v1/workers/default/bundle`) の各ファイルを、そのままのサイズ (raw) と gzip (level 9) 後のサイズで合計する (`scripts/measure.mjs`) |
+| コード行数 | variant のソースファイル (生成物を除く) を `cloc` で数えたコード行数 |
+| コンパイル時間 | ソースを空のディレクトリにコピーしてからビルドを実行した時間。ツールチェーンのキャッシュは温まった状態 |
+| レイテンシ | ローカルの `cf dev` (workerd) に対する初回リクエストと、その後の連続リクエストの p50 / p95 / 平均 |
+| check | 初回リクエストの本文と `content-type` が期待どおりかどうか |
+
+結果は `results/<variant>.json` に保存され、このサイトはビルド時にそれらをすべて読み込んで表示します。
+コンパイル時間とレイテンシは計測したマシンに依存するため、同じ条件で計測した値どうしでだけ比べてください。

@@ -1,0 +1,13 @@
+.{
+    .name = .hello_zig,
+    .version = "0.0.0",
+    .fingerprint = 0x1c1a46864519d3ab,
+    .minimum_zig_version = "0.16.0",
+    .dependencies = .{
+        .@"workers-zig" = .{
+            .url = "git+https://github.com/nilslice/workers-zig#c82686d8c4c612ce59b4ba197d0054a8546c5738",
+            .hash = "workers_zig-0.1.0-7F3MZK7LBgDTU0y0ejOJpIW1cK2vLCsHl3NSZJ2pDgPd",
+        },
+    },
+    .paths = .{ "build.zig", "build.zig.zon", "src" },
+}
