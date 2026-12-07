@@ -1,6 +1,6 @@
 {
   "lang": "java",
-  "measuredAt": "2026-12-07T08:32:56.553Z",
+  "measuredAt": "2026-12-07T08:13:27.115Z",
   "files": [
     {
       "file": "13f2ed2ae1a43e0aacf822379808056fad6a846b-hello.wasm",
@@ -58,13 +58,13 @@
     }
   },
   "compile": {
-    "seconds": 13.57
+    "seconds": 13.46
   },
   "latency": {
-    "firstMs": 21.391,
-    "p50Ms": 2.083,
-    "p95Ms": 3.039,
-    "meanMs": 2.191,
+    "firstMs": 23.851,
+    "p50Ms": 2.429,
+    "p95Ms": 3.667,
+    "meanMs": 2.562,
     "samples": 200
   },
   "check": "ok"

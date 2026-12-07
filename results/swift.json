@@ -1,0 +1,22 @@
+{
+  "lang": "swift",
+  "measuredAt": "2026-12-07T08:09:03.495Z",
+  "files": [
+    {
+      "file": "403cdbb2b611abd16ce420b8c72d83e1f1bd82bc-hello.wasm",
+      "kind": "wasm",
+      "raw": 58827,
+      "gzip": 27937
+    },
+    {
+      "file": "index.js",
+      "kind": "js",
+      "raw": 1683,
+      "gzip": 847
+    }
+  ],
+  "wasmRaw": 58827,
+  "jsRaw": 1683,
+  "totalRaw": 60510,
+  "totalGzip": 28784
+}
