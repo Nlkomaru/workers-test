@@ -58,6 +58,11 @@ jobs:
         with:
           cache: true
 
+      # GHC's wasm toolchain and the Swift SDK need several GB; drop unused preinstalled SDKs first
+      - name: Free disk space
+        if: contains(fromJSON('["haskell","swift"]'), matrix.variant)
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+
       - name: Setup toolchain
         run: ./langs/${{ matrix.variant }}/setup.sh
 
