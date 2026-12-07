@@ -1,41 +1,41 @@
 {
   "lang": "lean",
-  "measuredAt": "2026-12-07T08:41:06.299Z",
+  "measuredAt": "2026-12-07T08:45:41.009Z",
   "files": [
     {
-      "file": "a221dfdc85b3c07ac58e84485c649e67cb84bbb4-program.wasm",
+      "file": "34e90822b2026189747e607d0d514c75f53a7505-program.wasm",
       "kind": "wasm",
-      "raw": 879217,
-      "gzip": 215299
+      "raw": 884237,
+      "gzip": 216106
     },
     {
       "file": "index.js",
       "kind": "js",
       "raw": 75680,
-      "gzip": 19656
+      "gzip": 19657
     }
   ],
-  "wasmRaw": 879217,
+  "wasmRaw": 884237,
   "jsRaw": 75680,
-  "totalRaw": 954897,
-  "totalGzip": 234955,
+  "totalRaw": 959917,
+  "totalGzip": 235763,
   "cloc": {
     "files": 5,
     "blank": 12,
-    "comment": 14,
-    "code": 108,
+    "comment": 19,
+    "code": 79,
     "languages": {
       "Lean": {
         "files": 1,
         "blank": 10,
-        "comment": 7,
-        "code": 68
+        "comment": 11,
+        "code": 40
       },
       "Bourne Shell": {
         "files": 2,
         "blank": 0,
-        "comment": 6,
-        "code": 17
+        "comment": 7,
+        "code": 16
       },
       "JSON": {
         "files": 1,
@@ -52,13 +52,13 @@
     }
   },
   "compile": {
-    "seconds": 30.24
+    "seconds": 39.5
   },
   "latency": {
-    "firstMs": 24.14,
-    "p50Ms": 2.237,
-    "p95Ms": 3.693,
-    "meanMs": 2.511,
+    "firstMs": 30.039,
+    "p50Ms": 2.843,
+    "p95Ms": 5.036,
+    "meanMs": 3.151,
     "samples": 200
   },
   "check": "ok"

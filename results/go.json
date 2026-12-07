@@ -1,18 +1,18 @@
 {
   "lang": "go",
-  "measuredAt": "2026-12-07T08:40:41.982Z",
+  "measuredAt": "2026-12-07T08:44:59.946Z",
   "files": [
     {
-      "file": "e7b574e11f623e4a2a960053a0ab9087aee5a16b-app.wasm",
+      "file": "25b453084ca7786d2051af31382a395e0b9c60f8-app.wasm",
       "kind": "wasm",
       "raw": 6676173,
-      "gzip": 1992209
+      "gzip": 1992207
     },
     {
       "file": "index.js",
       "kind": "js",
       "raw": 22754,
-      "gzip": 4932
+      "gzip": 4934
     }
   ],
   "wasmRaw": 6676173,
@@ -46,13 +46,13 @@
     }
   },
   "compile": {
-    "seconds": 32.18
+    "seconds": 29.55
   },
   "latency": {
-    "firstMs": 42.41,
-    "p50Ms": 8.394,
-    "p95Ms": 11.577,
-    "meanMs": 8.657,
+    "firstMs": 40.246,
+    "p50Ms": 6.442,
+    "p95Ms": 9.316,
+    "meanMs": 7.055,
     "samples": 200
   },
   "check": "ok"

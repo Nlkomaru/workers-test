@@ -1,22 +1,22 @@
 {
   "lang": "haskell",
-  "measuredAt": "2026-12-07T08:45:30.625Z",
+  "measuredAt": "2026-12-07T08:14:48.903Z",
   "files": [
     {
-      "file": "5b700141a158b1716fd0855c76cbe96a370ce246-hello.wasm",
+      "file": "fad599754b77c606a43fa4666d9e620387260ec5-hello.wasm",
       "kind": "wasm",
-      "raw": 1457542,
-      "gzip": 588425
+      "raw": 1536916,
+      "gzip": 613809
     },
     {
       "file": "index.js",
       "kind": "js",
-      "raw": 27290,
-      "gzip": 5790
+      "raw": 7067,
+      "gzip": 2242
     }
   ],
-  "wasmRaw": 1457542,
-  "jsRaw": 27290,
-  "totalRaw": 1484832,
-  "totalGzip": 594215
+  "wasmRaw": 1536916,
+  "jsRaw": 7067,
+  "totalRaw": 1543983,
+  "totalGzip": 616051
 }

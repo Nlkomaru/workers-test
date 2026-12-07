@@ -1,53 +1,47 @@
 {
   "lang": "java",
-  "measuredAt": "2026-12-07T08:42:08.441Z",
+  "measuredAt": "2026-12-07T08:45:29.797Z",
   "files": [
     {
-      "file": "4e92fa6e3eff07d6282acb63606d509eee6632f2-app.bin",
+      "file": "7425817103e2d1e720b764e62e56cb876e2b924a-app.bin",
       "kind": "wasm",
       "raw": 491493,
-      "gzip": 154684
+      "gzip": 156042
     },
     {
       "file": "index.js",
       "kind": "js",
       "raw": 42330,
-      "gzip": 11266
+      "gzip": 11281
     }
   ],
   "wasmRaw": 491493,
   "jsRaw": 42330,
   "totalRaw": 533823,
-  "totalGzip": 165950,
+  "totalGzip": 167323,
   "cloc": {
-    "files": 7,
-    "blank": 21,
-    "comment": 23,
-    "code": 227,
+    "files": 6,
+    "blank": 14,
+    "comment": 10,
+    "code": 96,
     "languages": {
       "Java": {
         "files": 1,
-        "blank": 12,
-        "comment": 7,
-        "code": 112
-      },
-      "JavaScript": {
-        "files": 1,
-        "blank": 4,
-        "comment": 12,
-        "code": 70
-      },
-      "Gradle": {
-        "files": 2,
-        "blank": 5,
+        "blank": 8,
         "comment": 0,
-        "code": 23
+        "code": 55
       },
       "Bourne Shell": {
         "files": 2,
-        "blank": 0,
-        "comment": 4,
-        "code": 19
+        "blank": 2,
+        "comment": 8,
+        "code": 25
+      },
+      "Gradle": {
+        "files": 2,
+        "blank": 4,
+        "comment": 2,
+        "code": 13
       },
       "TOML": {
         "files": 1,
@@ -58,13 +52,13 @@
     }
   },
   "compile": {
-    "seconds": 13.46
+    "seconds": 34.45
   },
   "latency": {
-    "firstMs": 23.851,
-    "p50Ms": 2.429,
-    "p95Ms": 3.667,
-    "meanMs": 2.562,
+    "firstMs": 17.644,
+    "p50Ms": 2.615,
+    "p95Ms": 3.884,
+    "meanMs": 2.785,
     "samples": 200
   },
   "check": "ok"
