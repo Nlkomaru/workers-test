@@ -1,47 +1,19 @@
+/-
+The worker, in the style of Lasm's `fetch` template: a handler on the web's own
+`Request` and `Response` (Lasm.JS.Web), published with `Lasm.JS.exportDefault`.
+  GET /hello          {"message":"hello world"}
+  GET /dice?sides=N   {"sides":N,"value":V}   (400 {"error":…} if N is invalid)
+  GET /time           2026-12-07T12:34:56.789Z (text/plain)
+  anything else       404
+-/
 import Lasm.JS
 import Lasm.JS.Web.Fetch
+import Lasm.JS.Web.Url
 import Lean.Data.Json
 import Std.Time
 open Lasm.JS Lasm.JS.Web Lean
 
-/-! The endpoints of SPEC.md. Routing and query parsing are plain Lean string code,
-JSON is `Lean.Json`, random numbers are `IO.rand` (Lean's `StdGen`), the clock is
-`Std.Time`. Only the request URL comes from JavaScript. -/
-
-/-- Decodes `%XX` escapes and `+`; text that is not valid UTF-8 afterwards is kept as it was. -/
-def percentDecode (s : String) : String := Id.run do
-  let hex (b : UInt8) : Option UInt8 :=
-    if 48 ≤ b && b ≤ 57 then some (b - 48) else if 65 ≤ b && b ≤ 70 then some (b - 55)
-    else if 97 ≤ b && b ≤ 102 then some (b - 87) else none
-  let bytes := s.toUTF8
-  let mut out := ByteArray.empty
-  let mut i := 0
-  while i < bytes.size do
-    if bytes[i]! == 37 && i + 2 < bytes.size then
-      if let (some h, some l) := (hex bytes[i + 1]!, hex bytes[i + 2]!) then
-        out := out.push (h * 16 + l); i := i + 3; continue
-    out := out.push (if bytes[i]! == 43 then 32 else bytes[i]!)
-    i := i + 1
-  return (String.fromUTF8? out).getD s
-
-/-- Splits an absolute URL into its path and its decoded query parameters. -/
-def splitUrl (url : String) : String × List (String × String) :=
-  let afterScheme := match url.splitOn "://" with
-    | _ :: rest@(_ :: _) => "://".intercalate rest
-    | _ => url
-  let pathAndQuery := match afterScheme.splitOn "/" with
-    | _ :: rest => "/" ++ "/".intercalate rest
-    | [] => "/"
-  let noFragment := (pathAndQuery.splitOn "#").headD ""
-  match noFragment.splitOn "?" with
-  | path :: rest =>
-    let query := "?".intercalate rest
-    let params := (query.splitOn "&").filter (· ≠ "") |>.map fun kv =>
-      match kv.splitOn "=" with
-      | k :: v => (percentDecode k, percentDecode ("=".intercalate v))
-      | [] => ("", "")
-    (path, params)
-  | [] => ("/", [])
+namespace Handler
 
 def reply (status : Nat) (contentType : String) (body : String) : IO Response :=
   Response.new (some (.bufferSource body.toUTF8))
@@ -50,17 +22,19 @@ def reply (status : Nat) (contentType : String) (body : String) : IO Response :=
 def json (status : Nat) (body : Json) : IO Response :=
   reply status "application/json" body.compress
 
-/-- `IO.stdGenRef` is seeded while the module initializes, at global scope, where Workers
+/-- `sides` must be a decimal integer in `1..=1000000`; absent means 6. -/
+def parseSides : Option String → Option Nat
+  | none => some 6
+  | some s =>
+    if s.isEmpty || s.length > 7 || !s.all Char.isDigit then none
+    else let n := s.toNat!; if 1 ≤ n && n ≤ 1000000 then some n else none
+
+/-- `IO.stdGenRef` is seeded during module initialization, at global scope, where Workers
 give no entropy; reseed it from the host (`crypto.getRandomValues`) on the first request. -/
 initialize seeded : IO.Ref Bool ← IO.mkRef false
 
-def dice (params : List (String × String)) : IO Response := do
-  let sides? : Option Nat := match params.lookup "sides" with
-    | none => some 6
-    | some s => if s.length ≤ 7 && !s.isEmpty && s.all Char.isDigit then
-        let n := s.toNat!; if 1 ≤ n && n ≤ 1000000 then some n else none
-      else none
-  match sides? with
+def dice (sides? : Option String) : IO Response := do
+  match parseSides sides? with
   | none => json 400 (Json.mkObj [("error", "sides must be an integer in 1..=1000000")])
   | some sides =>
     unless (← seeded.get) do
@@ -75,11 +49,13 @@ def time : IO Response := do
   reply 200 "text/plain; charset=utf-8" (utc.format "uuuu-MM-dd'T'HH:mm:ss.SSS'Z'")
 
 def handle (request : Request) : Async Response := do
-  let (path, params) := splitUrl (← request.url)
-  match ← request.method, path with
+  let url ← URL.new (← request.url)
+  match ← request.method, ← url.pathname with
   | "GET", "/hello" => json 200 (Json.mkObj [("message", "hello world")])
-  | "GET", "/dice" => dice params
+  | "GET", "/dice" => dice (← (← url.searchParams).get "sides")
   | "GET", "/time" => time
-  | _, _ => reply 404 "text/plain; charset=utf-8" "Not Found"
+  | _, _ => reply 404 "text/plain; charset=utf-8" "Not Found\n"
 
-def main : IO Unit := exportDefault handle
+end Handler
+
+def main : IO Unit := exportDefault Handler.handle

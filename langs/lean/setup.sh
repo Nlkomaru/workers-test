@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Install the toolchain for the Lean variant. Lasm (@lasm/cli, pinned) downloads its own
-# Lean 4.35.0 and Emscripten into pnpm's store and ~/.cache/lasm on first use; no elan,
-# emsdk or sudo needed. Idempotent: a second run reuses the cached packages.
+# Toolchain for the Lean variant: @lasm/cli (a pinned devDependency, installed with the
+# repo's pnpm deps) downloads its own Lean 4.35.0 and Emscripten as npm packages and keeps
+# its build cache in ~/.cache/lasm. No elan, emsdk or sudo. Idempotent.
 set -euo pipefail
 cd "$(dirname "$0")"
-CI=1 pnpm dlx @lasm/cli@0.11.0 --version
+pnpm exec lasm --version

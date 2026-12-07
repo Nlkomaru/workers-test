@@ -1,5 +1,4 @@
 .lake/
-.lasm-out/
 dist/
 .cloudflare/
 .wrangler/
