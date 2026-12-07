@@ -2,7 +2,7 @@
 // local response latency of GET /hello, plus a SPEC.md check. Results are merged into results/<lang>.json.
 // Usage: node scripts/bench.mjs <lang> <port> [--skip-compile] [--samples N]
 import { execFileSync, spawn, spawnSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { connect } from "node:net";
 import { dirname, join } from "node:path";
 import { performance } from "node:perf_hooks";
@@ -43,6 +43,12 @@ function compile() {
   mkdirSync(join(bench, "langs"), { recursive: true });
   for (const name of ["scripts", "node_modules"]) {
     if (!existsSync(join(bench, name))) symlinkSync(join(root, name), join(bench, name));
+  }
+  // Some variants share sources with a sibling (e.g. javy-dynamic uses ../javy/src).
+  for (const other of readdirSync(join(root, "langs"))) {
+    if (other !== lang && !existsSync(join(bench, "langs", other))) {
+      symlinkSync(join(root, "langs", other), join(bench, "langs", other));
+    }
   }
   for (const f of sourceFiles()) {
     const dest = join(bench, f);
