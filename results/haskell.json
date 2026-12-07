@@ -1,22 +1,65 @@
 {
   "lang": "haskell",
-  "measuredAt": "2026-12-07T08:14:48.903Z",
+  "measuredAt": "2026-12-07T09:08:55.594Z",
   "files": [
     {
-      "file": "fad599754b77c606a43fa4666d9e620387260ec5-hello.wasm",
+      "file": "f97701e0229faf0257fc762b1a8279d414cdf1de-hello.wasm",
       "kind": "wasm",
-      "raw": 1536916,
-      "gzip": 613809
+      "raw": 1457538,
+      "gzip": 588441
     },
     {
       "file": "index.js",
       "kind": "js",
-      "raw": 7067,
-      "gzip": 2242
+      "raw": 27290,
+      "gzip": 5791
     }
   ],
-  "wasmRaw": 1536916,
-  "jsRaw": 7067,
-  "totalRaw": 1543983,
-  "totalGzip": 616051
+  "wasmRaw": 1457538,
+  "jsRaw": 27290,
+  "totalRaw": 1484828,
+  "totalGzip": 594232,
+  "cloc": {
+    "files": 5,
+    "blank": 11,
+    "comment": 14,
+    "code": 93,
+    "languages": {
+      "Haskell": {
+        "files": 1,
+        "blank": 8,
+        "comment": 4,
+        "code": 50
+      },
+      "Bourne Shell": {
+        "files": 2,
+        "blank": 0,
+        "comment": 8,
+        "code": 28
+      },
+      "XML": {
+        "files": 1,
+        "blank": 2,
+        "comment": 0,
+        "code": 11
+      },
+      "JavaScript": {
+        "files": 1,
+        "blank": 1,
+        "comment": 2,
+        "code": 4
+      }
+    }
+  },
+  "compile": {
+    "seconds": 19.36
+  },
+  "latency": {
+    "firstMs": 28.515,
+    "p50Ms": 2.253,
+    "p95Ms": 3.147,
+    "meanMs": 2.348,
+    "samples": 200
+  },
+  "check": "ok"
 }

@@ -1,6 +1,6 @@
 {
   "lang": "kotlin",
-  "measuredAt": "2026-12-07T08:53:49.475Z",
+  "measuredAt": "2026-12-07T09:03:28.578Z",
   "files": [
     {
       "file": "b1b186890a1cb1068a0aeaf17bfd36184c41b463-js-string-helper-0.wasm",
@@ -9,51 +9,51 @@
       "gzip": 71
     },
     {
+      "file": "b4284aaeba635015d9fcba4589d4f7427da6297d-hello.wasm",
+      "kind": "wasm",
+      "raw": 815621,
+      "gzip": 303714
+    },
+    {
       "file": "e7ea2cc1d094d233763866a8f30138e668d96b20-js-string-helper-1.wasm",
       "kind": "wasm",
       "raw": 53,
       "gzip": 73
     },
     {
-      "file": "f5738413901e532917eed199c36e681ee8cef488-hello.wasm",
-      "kind": "wasm",
-      "raw": 815618,
-      "gzip": 303722
-    },
-    {
       "file": "index.js",
       "kind": "js",
       "raw": 469983,
-      "gzip": 69080
+      "gzip": 69078
     }
   ],
-  "wasmRaw": 815722,
+  "wasmRaw": 815725,
   "jsRaw": 469983,
-  "totalRaw": 1285705,
-  "totalGzip": 372946,
+  "totalRaw": 1285708,
+  "totalGzip": 372936,
   "cloc": {
     "files": 10,
-    "blank": 20,
-    "comment": 21,
-    "code": 129,
+    "blank": 39,
+    "comment": 31,
+    "code": 306,
     "languages": {
       "Kotlin": {
-        "files": 1,
-        "blank": 11,
-        "comment": 7,
-        "code": 44
-      },
-      "JavaScript": {
-        "files": 3,
-        "blank": 4,
-        "comment": 10,
-        "code": 33
+        "files": 2,
+        "blank": 31,
+        "comment": 18,
+        "code": 224
       },
       "Gradle": {
         "files": 2,
         "blank": 5,
         "comment": 0,
-        "code": 31
+        "code": 34
+      },
+      "JavaScript": {
+        "files": 2,
+        "blank": 3,
+        "comment": 9,
+        "code": 27
       },
       "Bourne Shell": {
         "files": 2,
@@ -76,13 +76,13 @@
     }
   },
   "compile": {
-    "seconds": 18.12
+    "seconds": 53.41
   },
   "latency": {
-    "firstMs": 21.489,
-    "p50Ms": 2.358,
-    "p95Ms": 5.174,
-    "meanMs": 3.009,
+    "firstMs": 54.912,
+    "p50Ms": 3.121,
+    "p95Ms": 4.925,
+    "meanMs": 3.442,
     "samples": 200
   },
   "check": "ok"
