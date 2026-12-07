@@ -1,6 +1,6 @@
 {
   "lang": "kotlin",
-  "measuredAt": "2026-12-07T08:04:34.166Z",
+  "measuredAt": "2026-12-07T08:13:54.223Z",
   "files": [
     {
       "file": "b1b186890a1cb1068a0aeaf17bfd36184c41b463-js-string-helper.wasm",
@@ -24,5 +24,60 @@
   "wasmRaw": 151085,
   "jsRaw": 10577,
   "totalRaw": 161662,
-  "totalGzip": 59786
+  "totalGzip": 59786,
+  "cloc": {
+    "files": 10,
+    "blank": 20,
+    "comment": 21,
+    "code": 129,
+    "languages": {
+      "Kotlin": {
+        "files": 1,
+        "blank": 11,
+        "comment": 7,
+        "code": 44
+      },
+      "JavaScript": {
+        "files": 3,
+        "blank": 4,
+        "comment": 10,
+        "code": 33
+      },
+      "Gradle": {
+        "files": 2,
+        "blank": 5,
+        "comment": 0,
+        "code": 31
+      },
+      "Bourne Shell": {
+        "files": 2,
+        "blank": 0,
+        "comment": 4,
+        "code": 17
+      },
+      "Properties": {
+        "files": 1,
+        "blank": 0,
+        "comment": 0,
+        "code": 2
+      },
+      "TOML": {
+        "files": 1,
+        "blank": 0,
+        "comment": 0,
+        "code": 2
+      }
+    }
+  },
+  "compile": {
+    "seconds": 18.12
+  },
+  "latency": {
+    "firstMs": 21.489,
+    "p50Ms": 2.358,
+    "p95Ms": 5.174,
+    "meanMs": 3.009,
+    "samples": 200
+  },
+  "check": "ok"
 }

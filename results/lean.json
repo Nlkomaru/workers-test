@@ -1,6 +1,6 @@
 {
   "lang": "lean",
-  "measuredAt": "2026-12-07T08:04:18.851Z",
+  "measuredAt": "2026-12-07T08:14:38.066Z",
   "files": [
     {
       "file": "a221dfdc85b3c07ac58e84485c649e67cb84bbb4-program.wasm",
@@ -18,5 +18,48 @@
   "wasmRaw": 879217,
   "jsRaw": 75680,
   "totalRaw": 954897,
-  "totalGzip": 234955
+  "totalGzip": 234955,
+  "cloc": {
+    "files": 5,
+    "blank": 12,
+    "comment": 14,
+    "code": 108,
+    "languages": {
+      "Lean": {
+        "files": 1,
+        "blank": 10,
+        "comment": 7,
+        "code": 68
+      },
+      "Bourne Shell": {
+        "files": 2,
+        "blank": 0,
+        "comment": 6,
+        "code": 17
+      },
+      "JSON": {
+        "files": 1,
+        "blank": 0,
+        "comment": 0,
+        "code": 14
+      },
+      "TOML": {
+        "files": 1,
+        "blank": 2,
+        "comment": 1,
+        "code": 9
+      }
+    }
+  },
+  "compile": {
+    "seconds": 33.08
+  },
+  "latency": {
+    "firstMs": 32.334,
+    "p50Ms": 2.821,
+    "p95Ms": 14.291,
+    "meanMs": 5.849,
+    "samples": 200
+  },
+  "check": "ok"
 }

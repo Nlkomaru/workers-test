@@ -1,6 +1,6 @@
 {
   "lang": "zig",
-  "measuredAt": "2026-12-07T08:00:48.964Z",
+  "measuredAt": "2026-12-07T08:12:47.556Z",
   "files": [
     {
       "file": "923482d98515a46943305614bd88e411d0ababe6-worker.wasm",
@@ -18,5 +18,42 @@
   "wasmRaw": 15829,
   "jsRaw": 94133,
   "totalRaw": 109962,
-  "totalGzip": 26328
+  "totalGzip": 26328,
+  "cloc": {
+    "files": 6,
+    "blank": 20,
+    "comment": 15,
+    "code": 144,
+    "languages": {
+      "Zig": {
+        "files": 3,
+        "blank": 20,
+        "comment": 10,
+        "code": 124
+      },
+      "Bourne Shell": {
+        "files": 2,
+        "blank": 0,
+        "comment": 5,
+        "code": 18
+      },
+      "TOML": {
+        "files": 1,
+        "blank": 0,
+        "comment": 0,
+        "code": 2
+      }
+    }
+  },
+  "compile": {
+    "seconds": 5.07
+  },
+  "latency": {
+    "firstMs": 74.093,
+    "p50Ms": 2.548,
+    "p95Ms": 3.923,
+    "meanMs": 3.075,
+    "samples": 200
+  },
+  "check": "ok"
 }

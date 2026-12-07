@@ -19,26 +19,27 @@ compressed with gzip level 9. Compile time and latency come from the `bench` wor
 <!-- results:start -->
 | Variant | gzip (KiB) | raw (KiB) | wasm (KiB) | JS (KiB) | cloc | compile (s) | first (ms) | p50 (ms) | check |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |
-| [c-minimal](langs/c-minimal/) | 1.9 | 3.1 | 2.0 | 1.1 | 145 | 0.9 | 16.5 | 3.22 | ok |
-| [rust-minimal](langs/rust-minimal/) | 4.1 | 7.2 | 6.0 | 1.2 | 86 | 7.4 | 84.9 | 8.93 | ok |
-| [assemblyscript](langs/assemblyscript/) | 5.3 | 11.1 | 6.9 | 4.2 | 22 | 9.3 | 4522.5 | 29.52 | ok |
-| [zig-minimal](langs/zig-minimal/) | 6.6 | 13.6 | 12.3 | 1.3 | — | — | — | — | — |
-| [kotlin-minimal](langs/kotlin-minimal/) | 9.5 | 20.9 | 14.6 | 6.3 | — | — | — | — | — |
-| [moonbit](langs/moonbit/) | 11.9 | 23.4 | 22.2 | 1.2 | — | — | — | — | — |
-| [c](langs/c/) | 22.5 | 49.5 | 48.0 | 1.5 | — | — | — | — | — |
-| [java](langs/java/) | 24.7 | 66.5 | 62.6 | 3.9 | — | — | — | — | — |
-| [zig](langs/zig/) | 25.7 | 107.4 | 15.5 | 91.9 | — | — | — | — | — |
-| [dart-minimal](langs/dart-minimal/) | 30.2 | 77.1 | 68.4 | 8.7 | — | — | — | — | — |
-| [dart](langs/dart/) | 45.7 | 116.9 | 101.0 | 15.8 | — | — | — | — | — |
-| [kotlin](langs/kotlin/) | 58.4 | 157.9 | 147.5 | 10.3 | — | — | — | — | — |
+| [c-minimal](langs/c-minimal/) | 1.9 | 3.1 | 2.0 | 1.1 | 145 | 0.8 | 1627.7 | 1.71 | ok |
+| [rust-minimal](langs/rust-minimal/) | 4.2 | 7.2 | 6.0 | 1.2 | 187 | 7.5 | 14.3 | 2.87 | ok |
+| [assemblyscript](langs/assemblyscript/) | 5.3 | 11.1 | 6.9 | 4.2 | 81 | 2.7 | 17.6 | 2.02 | ok |
+| [zig-minimal](langs/zig-minimal/) | 6.6 | 13.6 | 12.3 | 1.3 | 161 | 2.3 | 18.1 | 2.84 | ok |
+| [kotlin-minimal](langs/kotlin-minimal/) | 9.5 | 20.9 | 14.6 | 6.3 | 137 | 9.8 | 20.6 | 4.60 | ok |
+| [moonbit](langs/moonbit/) | 11.9 | 23.4 | 22.2 | 1.2 | 207 | 1.7 | 21.2 | 2.44 | ok |
+| [c](langs/c/) | 22.5 | 49.5 | 48.0 | 1.5 | 159 | 2.9 | 15.3 | 1.87 | ok |
+| [java](langs/java/) | 24.7 | 66.5 | 62.6 | 3.9 | 227 | 13.5 | 23.9 | 2.43 | ok |
+| [zig](langs/zig/) | 25.7 | 107.4 | 15.5 | 91.9 | 144 | 5.1 | 74.1 | 2.55 | ok |
+| [dart-minimal](langs/dart-minimal/) | 30.2 | 77.1 | 68.4 | 8.7 | 109 | 7.4 | 18.1 | 2.56 | ok |
+| [dart](langs/dart/) | 45.7 | 116.9 | 101.0 | 15.8 | 93 | 6.8 | 124.0 | 2.87 | ok |
+| [ocaml](langs/ocaml/) | 49.7 | 136.2 | 105.0 | 31.2 | — | — | — | — | — |
+| [kotlin](langs/kotlin/) | 58.4 | 157.9 | 147.5 | 10.3 | 129 | 18.1 | 21.5 | 2.36 | ok |
 | [rust](langs/rust/) | 130.4 | 327.2 | 293.9 | 33.4 | 25 | 39.6 | 66.7 | 9.76 | ok |
-| [lean](langs/lean/) | 229.4 | 932.5 | 858.6 | 73.9 | — | — | — | — | — |
-| [javy-dynamic](langs/javy-dynamic/) | 500.0 | 1310.9 | 1307.4 | 3.5 | — | — | — | — | — |
-| [javy](langs/javy/) | 526.1 | 1326.9 | 1323.6 | 3.3 | — | — | — | — | — |
-| [csharp-minimal](langs/csharp-minimal/) | 543.9 | 1427.9 | 1425.7 | 2.2 | — | — | — | — | — |
-| [tinygo](langs/tinygo/) | 548.2 | 1483.1 | 1461.7 | 21.4 | — | — | — | — | — |
-| [csharp](langs/csharp/) | 861.0 | 2351.5 | 2336.3 | 15.2 | — | — | — | — | — |
-| [go](langs/go/) | 1903.6 | 6383.5 | 6361.3 | 22.2 | — | — | — | — | — |
+| [lean](langs/lean/) | 229.4 | 932.5 | 858.6 | 73.9 | 108 | 33.1 | 32.3 | 2.82 | ok |
+| [javy-dynamic](langs/javy-dynamic/) | 500.0 | 1310.9 | 1307.4 | 3.5 | 29 | 11.9 | 469.8 | 3.67 | ok |
+| [javy](langs/javy/) | 526.1 | 1326.9 | 1323.6 | 3.3 | 178 | 10.2 | 165.9 | 2.72 | ok |
+| [csharp-minimal](langs/csharp-minimal/) | 543.9 | 1427.9 | 1425.7 | 2.2 | 238 | 44.3 | 42.6 | 2.00 | ok |
+| [tinygo](langs/tinygo/) | 565.1 | 1530.5 | 1509.0 | 21.5 | 79 | 42.5 | 28.7 | 4.91 | ok |
+| [csharp](langs/csharp/) | 861.0 | 2351.5 | 2336.3 | 15.2 | 108 | 77.1 | 58.3 | 2.64 | ok |
+| [go](langs/go/) | 1950.3 | 6541.9 | 6519.7 | 22.2 | 76 | 52.0 | 61.1 | 9.92 | ok |
 <!-- results:end -->
 
 ## Method

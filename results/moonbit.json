@@ -1,6 +1,6 @@
 {
   "lang": "moonbit",
-  "measuredAt": "2026-12-07T08:00:25.353Z",
+  "measuredAt": "2026-12-07T08:12:38.902Z",
   "files": [
     {
       "file": "7600af47edec0a83b4f1c911efb950b662b129d8-hello.wasm",
@@ -18,5 +18,42 @@
   "wasmRaw": 22697,
   "jsRaw": 1252,
   "totalRaw": 23949,
-  "totalGzip": 12160
+  "totalGzip": 12160,
+  "cloc": {
+    "files": 4,
+    "blank": 27,
+    "comment": 39,
+    "code": 207,
+    "languages": {
+      "MoonBit": {
+        "files": 1,
+        "blank": 22,
+        "comment": 31,
+        "code": 162
+      },
+      "JavaScript": {
+        "files": 1,
+        "blank": 5,
+        "comment": 4,
+        "code": 27
+      },
+      "Bourne Shell": {
+        "files": 2,
+        "blank": 0,
+        "comment": 4,
+        "code": 18
+      }
+    }
+  },
+  "compile": {
+    "seconds": 1.74
+  },
+  "latency": {
+    "firstMs": 21.215,
+    "p50Ms": 2.44,
+    "p95Ms": 12.262,
+    "meanMs": 5.782,
+    "samples": 200
+  },
+  "check": "ok"
 }

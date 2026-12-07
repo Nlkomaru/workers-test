@@ -1,6 +1,6 @@
 {
   "lang": "dart",
-  "measuredAt": "2026-12-07T08:00:10.927Z",
+  "measuredAt": "2026-12-07T08:13:01.757Z",
   "files": [
     {
       "file": "0ac4b940171de90b9ef393e4291fdd0fc5e9e53b-main.wasm",
@@ -24,5 +24,60 @@
   "wasmRaw": 103462,
   "jsRaw": 16199,
   "totalRaw": 119661,
-  "totalGzip": 46793
+  "totalGzip": 46793,
+  "cloc": {
+    "files": 7,
+    "blank": 12,
+    "comment": 20,
+    "code": 93,
+    "languages": {
+      "JavaScript": {
+        "files": 1,
+        "blank": 4,
+        "comment": 6,
+        "code": 36
+      },
+      "Dart": {
+        "files": 1,
+        "blank": 8,
+        "comment": 5,
+        "code": 25
+      },
+      "Bourne Shell": {
+        "files": 2,
+        "blank": 0,
+        "comment": 5,
+        "code": 20
+      },
+      "YAML": {
+        "files": 1,
+        "blank": 0,
+        "comment": 0,
+        "code": 6
+      },
+      "WebAssembly": {
+        "files": 1,
+        "blank": 0,
+        "comment": 4,
+        "code": 4
+      },
+      "TOML": {
+        "files": 1,
+        "blank": 0,
+        "comment": 0,
+        "code": 2
+      }
+    }
+  },
+  "compile": {
+    "seconds": 6.75
+  },
+  "latency": {
+    "firstMs": 124.043,
+    "p50Ms": 2.871,
+    "p95Ms": 17.221,
+    "meanMs": 6.278,
+    "samples": 200
+  },
+  "check": "ok"
 }

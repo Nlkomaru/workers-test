@@ -1,6 +1,6 @@
 {
   "lang": "c",
-  "measuredAt": "2026-12-07T08:00:43.339Z",
+  "measuredAt": "2026-12-07T08:12:35.055Z",
   "files": [
     {
       "file": "a1833bec664416f2b35b15312a6aee9feb1e8c24-hello.wasm",
@@ -18,5 +18,42 @@
   "wasmRaw": 49148,
   "jsRaw": 1569,
   "totalRaw": 50717,
-  "totalGzip": 23049
+  "totalGzip": 23049,
+  "cloc": {
+    "files": 4,
+    "blank": 14,
+    "comment": 11,
+    "code": 159,
+    "languages": {
+      "C": {
+        "files": 1,
+        "blank": 11,
+        "comment": 6,
+        "code": 105
+      },
+      "JavaScript": {
+        "files": 1,
+        "blank": 3,
+        "comment": 2,
+        "code": 33
+      },
+      "Bourne Shell": {
+        "files": 2,
+        "blank": 0,
+        "comment": 3,
+        "code": 21
+      }
+    }
+  },
+  "compile": {
+    "seconds": 2.86
+  },
+  "latency": {
+    "firstMs": 15.322,
+    "p50Ms": 1.871,
+    "p95Ms": 2.809,
+    "meanMs": 2.012,
+    "samples": 200
+  },
+  "check": "ok"
 }

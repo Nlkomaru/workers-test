@@ -1,6 +1,6 @@
 {
   "lang": "assemblyscript",
-  "measuredAt": "2026-12-07T07:59:49.037Z",
+  "measuredAt": "2026-12-07T08:12:33.389Z",
   "files": [
     {
       "file": "3d24d49a799cef0a7dbc081ff2c2ff4036aa96e9-hello.wasm",
@@ -20,40 +20,40 @@
   "totalRaw": 11362,
   "totalGzip": 5399,
   "cloc": {
-    "files": 3,
-    "blank": 2,
-    "comment": 5,
-    "code": 22,
+    "files": 4,
+    "blank": 9,
+    "comment": 13,
+    "code": 81,
     "languages": {
+      "TypeScript": {
+        "files": 1,
+        "blank": 7,
+        "comment": 7,
+        "code": 61
+      },
+      "Bourne Shell": {
+        "files": 2,
+        "blank": 0,
+        "comment": 5,
+        "code": 10
+      },
       "JavaScript": {
         "files": 1,
         "blank": 2,
-        "comment": 0,
-        "code": 10
-      },
-      "Bourne Shell": {
-        "files": 1,
-        "blank": 0,
-        "comment": 4,
-        "code": 8
-      },
-      "TypeScript": {
-        "files": 1,
-        "blank": 0,
         "comment": 1,
-        "code": 4
+        "code": 10
       }
     }
   },
   "compile": {
-    "seconds": 9.35
+    "seconds": 2.72
   },
   "latency": {
-    "firstMs": 4522.484,
-    "p50Ms": 29.524,
-    "p95Ms": 588.4,
-    "meanMs": 131.821,
-    "samples": 50
+    "firstMs": 17.612,
+    "p50Ms": 2.025,
+    "p95Ms": 4.495,
+    "meanMs": 2.373,
+    "samples": 200
   },
   "check": "ok"
 }

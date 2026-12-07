@@ -1,6 +1,6 @@
 {
   "lang": "tinygo",
-  "measuredAt": "2026-12-07T08:06:50.033Z",
+  "measuredAt": "2026-12-07T08:14:34.087Z",
   "files": [
     {
       "file": "640a63041354bd2a8edebde0f05ebae907c18629-app.wasm",
@@ -18,5 +18,42 @@
   "wasmRaw": 1545217,
   "jsRaw": 22009,
   "totalRaw": 1567226,
-  "totalGzip": 578704
+  "totalGzip": 578704,
+  "cloc": {
+    "files": 4,
+    "blank": 8,
+    "comment": 8,
+    "code": 79,
+    "languages": {
+      "Go": {
+        "files": 1,
+        "blank": 8,
+        "comment": 3,
+        "code": 60
+      },
+      "Bourne Shell": {
+        "files": 2,
+        "blank": 0,
+        "comment": 5,
+        "code": 16
+      },
+      "TOML": {
+        "files": 1,
+        "blank": 0,
+        "comment": 0,
+        "code": 3
+      }
+    }
+  },
+  "compile": {
+    "seconds": 42.51
+  },
+  "latency": {
+    "firstMs": 28.656,
+    "p50Ms": 4.906,
+    "p95Ms": 24.114,
+    "meanMs": 11.309,
+    "samples": 200
+  },
+  "check": "ok"
 }
