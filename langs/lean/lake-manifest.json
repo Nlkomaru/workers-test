@@ -1,0 +1,14 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"type": "path",
+   "scope": "",
+   "name": "lasm",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": ".lake/lasm-library",
+   "copy": false,
+   "configFile": "lakefile.toml"}],
+ "name": "hello_lean",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}

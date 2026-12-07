@@ -1,0 +1,12 @@
+name = "hello_lean"
+version = "0.1.0"
+defaultTargets = ["app"]
+
+[[lean_exe]]
+name = "app"
+root = "Main"
+
+# Lasm's library (Lasm.JS); every lasm command links .lake/lasm-library to it.
+[[require]]
+name = "lasm"
+path = ".lake/lasm-library"
