@@ -1,0 +1,22 @@
+{
+  "lang": "go",
+  "measuredAt": "2026-12-07T07:52:30.746Z",
+  "files": [
+    {
+      "file": "0eafc5acada576ac242ea379b0ebe4a2e4263835-app.wasm",
+      "kind": "wasm",
+      "raw": 6513969,
+      "gzip": 1944328
+    },
+    {
+      "file": "index.js",
+      "kind": "js",
+      "raw": 22754,
+      "gzip": 4930
+    }
+  ],
+  "wasmRaw": 6513969,
+  "jsRaw": 22754,
+  "totalRaw": 6536723,
+  "totalGzip": 1949258
+}

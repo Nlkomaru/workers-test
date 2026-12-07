@@ -1,0 +1,22 @@
+{
+  "lang": "tinygo",
+  "measuredAt": "2026-12-07T07:54:14.793Z",
+  "files": [
+    {
+      "file": "9889b805701fe7c560abcfa3d70386b17eb4977b-app.wasm",
+      "kind": "wasm",
+      "raw": 1496768,
+      "gzip": 556516
+    },
+    {
+      "file": "index.js",
+      "kind": "js",
+      "raw": 21898,
+      "gzip": 4801
+    }
+  ],
+  "wasmRaw": 1496768,
+  "jsRaw": 21898,
+  "totalRaw": 1518666,
+  "totalGzip": 561317
+}
