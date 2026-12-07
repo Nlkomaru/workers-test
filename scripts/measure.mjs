@@ -1,7 +1,8 @@
 // Measure the upload bundle that `cf build` produced for one language variant.
 // Usage: node scripts/measure.mjs <lang>
-// Writes results/<lang>.json with raw and gzip sizes per file and in total.
-import { readdirSync, readFileSync, statSync, writeFileSync, mkdirSync } from "node:fs";
+// Writes the raw and gzip sizes per file and in total into results/<lang>.json,
+// keeping any other fields (cloc, compile, latency) already in that file.
+import { readdirSync, readFileSync, statSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, relative } from "node:path";
 import { gzipSync } from "node:zlib";
 
@@ -29,7 +30,10 @@ const files = walk(bundle).map((p) => {
   };
 });
 const sum = (k, f = () => true) => files.filter(f).reduce((a, x) => a + x[k], 0);
+const out = join(root, "results", `${lang}.json`);
+const previous = existsSync(out) ? JSON.parse(readFileSync(out, "utf8")) : {};
 const result = {
+  ...previous,
   lang,
   measuredAt: new Date().toISOString(),
   files,
@@ -39,5 +43,5 @@ const result = {
   totalGzip: sum("gzip"),
 };
 mkdirSync(join(root, "results"), { recursive: true });
-writeFileSync(join(root, "results", `${lang}.json`), JSON.stringify(result, null, 2) + "\n");
+writeFileSync(out, JSON.stringify(result, null, 2) + "\n");
 console.log(JSON.stringify(result, null, 2));

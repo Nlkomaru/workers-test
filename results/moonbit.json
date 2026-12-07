@@ -1,0 +1,22 @@
+{
+  "lang": "moonbit",
+  "measuredAt": "2026-12-07T07:47:01.923Z",
+  "files": [
+    {
+      "file": "e91fef742573c0d6ed1274f1d6ed947160d6b09b-hello.wasm",
+      "kind": "wasm",
+      "raw": 11838,
+      "gzip": 6672
+    },
+    {
+      "file": "index.js",
+      "kind": "js",
+      "raw": 741,
+      "gzip": 473
+    }
+  ],
+  "wasmRaw": 11838,
+  "jsRaw": 741,
+  "totalRaw": 12579,
+  "totalGzip": 7145
+}

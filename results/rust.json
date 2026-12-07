@@ -1,6 +1,6 @@
 {
   "lang": "rust",
-  "measuredAt": "2026-12-07T07:42:49.283Z",
+  "measuredAt": "2026-12-07T07:48:39.485Z",
   "files": [
     {
       "file": "59838c039ac3876c89d2865fc7fa6db9ed6f5d06-index_bg.wasm",
@@ -18,5 +18,42 @@
   "wasmRaw": 101219,
   "jsRaw": 33729,
   "totalRaw": 134948,
-  "totalGzip": 48896
+  "totalGzip": 48896,
+  "cloc": {
+    "files": 3,
+    "blank": 4,
+    "comment": 1,
+    "code": 25,
+    "languages": {
+      "TOML": {
+        "files": 1,
+        "blank": 3,
+        "comment": 0,
+        "code": 14
+      },
+      "Bourne Shell": {
+        "files": 1,
+        "blank": 0,
+        "comment": 1,
+        "code": 6
+      },
+      "Rust": {
+        "files": 1,
+        "blank": 1,
+        "comment": 0,
+        "code": 5
+      }
+    }
+  },
+  "compile": {
+    "seconds": 39.64
+  },
+  "latency": {
+    "firstMs": 66.676,
+    "p50Ms": 9.764,
+    "p95Ms": 12.16,
+    "meanMs": 9.965,
+    "samples": 200
+  },
+  "check": "ok"
 }
