@@ -95,8 +95,9 @@ async function latency() {
   child.stderr.on("data", (d) => (log += d));
   try {
     await waitForPort();
-    // Let the dev server finish starting; the isolate itself starts on the first request.
-    await sleep(2000);
+    // Wait until the dev server reports ready; the isolate itself starts on the first request.
+    for (let i = 0; i < 600 && !/Ready on/.test(log); i++) await sleep(100);
+    await sleep(500);
     const url = `http://127.0.0.1:${port}/`;
     const timed = async () => {
       const start = performance.now();

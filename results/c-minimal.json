@@ -1,0 +1,22 @@
+{
+  "lang": "c-minimal",
+  "measuredAt": "2026-12-07T07:50:04.497Z",
+  "files": [
+    {
+      "file": "7fcaf03b846c98f8751eb37122c42bca8b19033c-hello.wasm",
+      "kind": "wasm",
+      "raw": 263,
+      "gzip": 228
+    },
+    {
+      "file": "index.js",
+      "kind": "js",
+      "raw": 466,
+      "gzip": 328
+    }
+  ],
+  "wasmRaw": 263,
+  "jsRaw": 466,
+  "totalRaw": 729,
+  "totalGzip": 556
+}
