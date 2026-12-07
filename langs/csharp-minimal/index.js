@@ -1,4 +1,4 @@
-// Minimal glue: a WASI preview1 stub surface plus one call into the C# `hello` export.
+// Minimal glue: a WASI preview1 stub surface; passes "METHOD URL" in and status, content type and body out.
 import wasmModule from "./app.wasm";
 
 let instance;
@@ -27,18 +27,31 @@ for (const { module, name } of WebAssembly.Module.imports(wasmModule)) {
   (imports[module] ??= {})[name] = wasi[name] ?? (() => 52); // ENOSYS
 }
 
+const encoder = new TextEncoder();
+const decoder = new TextDecoder();
+
 export default {
-  fetch() {
+  fetch(request) {
     if (!instance) {
       instance = new WebAssembly.Instance(wasmModule, imports);
       instance.exports._initialize();
     }
-    const { hello, hello_free, memory } = instance.exports;
-    const packed = hello(); // i64 -> BigInt: (len << 32) | ptr
+    const { alloc, dealloc, handle, memory } = instance.exports;
+    const input = encoder.encode(`${request.method} ${request.url}`);
+    const inPtr = alloc(input.length);
+    new Uint8Array(memory.buffer, inPtr, input.length).set(input);
+    const packed = handle(inPtr, input.length); // i64 -> BigInt: (len << 32) | ptr
+    dealloc(inPtr);
     const ptr = Number(packed & 0xffffffffn);
     const len = Number(packed >> 32n);
-    const body = new Uint8Array(memory.buffer, ptr, len).slice();
-    hello_free(ptr);
-    return new Response(body, { headers: { "content-type": "application/json" } });
+    const out = new Uint8Array(memory.buffer, ptr, len).slice();
+    dealloc(ptr);
+    // "STATUS\nCONTENT-TYPE\nBODY"
+    const nl1 = out.indexOf(10);
+    const nl2 = out.indexOf(10, nl1 + 1);
+    return new Response(out.subarray(nl2 + 1), {
+      status: Number(decoder.decode(out.subarray(0, nl1))),
+      headers: { "content-type": decoder.decode(out.subarray(nl1 + 1, nl2)) },
+    });
   },
 };

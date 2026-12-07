@@ -1,22 +1,22 @@
 {
   "lang": "csharp",
-  "measuredAt": "2026-12-07T07:54:44.816Z",
+  "measuredAt": "2026-12-07T08:01:07.405Z",
   "files": [
     {
-      "file": "95754b8d427831a5eadee4153b8e789720c53114-app.wasm",
+      "file": "4f9178f86c812d1afc180cf22133828d5a93b1ce-app.wasm",
       "kind": "wasm",
-      "raw": 1824299,
-      "gzip": 700351
+      "raw": 2392363,
+      "gzip": 877615
     },
     {
       "file": "index.js",
       "kind": "js",
       "raw": 15524,
-      "gzip": 4027
+      "gzip": 4025
     }
   ],
-  "wasmRaw": 1824299,
+  "wasmRaw": 2392363,
   "jsRaw": 15524,
-  "totalRaw": 1839823,
-  "totalGzip": 704378
+  "totalRaw": 2407887,
+  "totalGzip": 881640
 }

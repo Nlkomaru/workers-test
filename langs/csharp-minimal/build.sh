@@ -14,7 +14,7 @@ export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
 # The host may lack libicu (e.g. NixOS); the SDK itself runs fine without it.
 export DOTNET_SYSTEM_GLOBALIZATION_INVARIANT=1
 
-mise exec "dotnet@${DOTNET_VERSION}" -- dotnet publish HelloCsharpMinimal.csproj -c Release
+nice -n 19 mise exec "dotnet@${DOTNET_VERSION}" -- dotnet publish HelloCsharpMinimal.csproj -c Release -m:2
 
 rm -rf dist && mkdir dist
 cp index.js dist/

@@ -1,0 +1,22 @@
+{
+  "lang": "java",
+  "measuredAt": "2026-12-07T08:02:49.559Z",
+  "files": [
+    {
+      "file": "13f2ed2ae1a43e0aacf822379808056fad6a846b-hello.wasm",
+      "kind": "wasm",
+      "raw": 64137,
+      "gzip": 23628
+    },
+    {
+      "file": "index.js",
+      "kind": "js",
+      "raw": 3981,
+      "gzip": 1646
+    }
+  ],
+  "wasmRaw": 64137,
+  "jsRaw": 3981,
+  "totalRaw": 68118,
+  "totalGzip": 25274
+}
