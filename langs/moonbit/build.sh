@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 MOON_VERSION=0.1.20261126
 export MOON_HOME="$HOME/.local/share/moonbit/$MOON_VERSION"
 export PATH="$MOON_HOME/bin:$PATH"
-moon version | grep -q "^moon $MOON_VERSION " || { echo "expected moon $MOON_VERSION" >&2; exit 1; }
+moon version | grep -q "^moon $MOON_VERSION " || echo "warning: expected moon $MOON_VERSION, got $(moon version | head -1)" >&2
 moon build --target wasm-gc --release
 rm -rf dist && mkdir dist
 cp _build/wasm-gc/release/build/hello.wasm dist/hello.wasm

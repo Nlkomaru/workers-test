@@ -1,7 +1,7 @@
 // Full benchmark for one variant: clean compile time, bundle size, cloc, and
-// local response latency. Results are merged into results/<lang>.json.
+// local response latency of GET /hello, plus a SPEC.md check. Results are merged into results/<lang>.json.
 // Usage: node scripts/bench.mjs <lang> <port> [--skip-compile] [--samples N]
-import { execFileSync, spawn } from "node:child_process";
+import { execFileSync, spawn, spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { connect } from "node:net";
 import { dirname, join } from "node:path";
@@ -98,7 +98,8 @@ async function latency() {
     // Wait until the dev server reports ready; the isolate itself starts on the first request.
     for (let i = 0; i < 600 && !/Ready on/.test(log); i++) await sleep(100);
     await sleep(500);
-    const url = `http://127.0.0.1:${port}/`;
+    const base = `http://127.0.0.1:${port}`;
+    const url = `${base}/hello`;
     const timed = async () => {
       const start = performance.now();
       const res = await fetch(url);
@@ -106,9 +107,6 @@ async function latency() {
       return { ms: performance.now() - start, body, ctype: res.headers.get("content-type") ?? "" };
     };
     const first = await timed();
-    const ok =
-      JSON.stringify(JSON.parse(first.body)) === JSON.stringify({ message: "hello world" }) &&
-      first.ctype.startsWith("application/json");
     for (let i = 0; i < 10; i++) await timed();
     const times = [];
     for (let i = 0; i < samples; i++) times.push((await timed()).ms);
@@ -116,7 +114,7 @@ async function latency() {
     const pct = (p) => times[Math.min(times.length - 1, Math.floor((p / 100) * times.length))];
     const r = (n) => Number(n.toFixed(3));
     return {
-      check: ok ? "ok" : "failed",
+      check: spawnSync("bun", [join(root, "scripts/check-spec.mjs"), base], { stdio: "inherit" }).status === 0 ? "ok" : "failed",
       latency: {
         firstMs: r(first.ms),
         p50Ms: r(pct(50)),

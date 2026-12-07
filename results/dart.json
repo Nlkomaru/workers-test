@@ -1,0 +1,28 @@
+{
+  "lang": "dart",
+  "measuredAt": "2026-12-07T08:00:10.927Z",
+  "files": [
+    {
+      "file": "0ac4b940171de90b9ef393e4291fdd0fc5e9e53b-main.wasm",
+      "kind": "wasm",
+      "raw": 103415,
+      "gzip": 42848
+    },
+    {
+      "file": "0b23285899de8d023a628d7b27ab605189210fd5-i16.wasm",
+      "kind": "wasm",
+      "raw": 47,
+      "gzip": 67
+    },
+    {
+      "file": "index.js",
+      "kind": "js",
+      "raw": 16199,
+      "gzip": 3878
+    }
+  ],
+  "wasmRaw": 103462,
+  "jsRaw": 16199,
+  "totalRaw": 119661,
+  "totalGzip": 46793
+}

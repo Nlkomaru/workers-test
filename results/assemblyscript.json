@@ -1,24 +1,24 @@
 {
   "lang": "assemblyscript",
-  "measuredAt": "2026-12-07T07:51:49.802Z",
+  "measuredAt": "2026-12-07T07:59:49.037Z",
   "files": [
     {
-      "file": "52d090683291414950b0cfd6b189f2bbd9af7d39-hello.wasm",
+      "file": "3d24d49a799cef0a7dbc081ff2c2ff4036aa96e9-hello.wasm",
       "kind": "wasm",
-      "raw": 629,
-      "gzip": 471
+      "raw": 7108,
+      "gzip": 3962
     },
     {
       "file": "index.js",
       "kind": "js",
-      "raw": 1839,
-      "gzip": 830
+      "raw": 4254,
+      "gzip": 1437
     }
   ],
-  "wasmRaw": 629,
-  "jsRaw": 1839,
-  "totalRaw": 2468,
-  "totalGzip": 1301,
+  "wasmRaw": 7108,
+  "jsRaw": 4254,
+  "totalRaw": 11362,
+  "totalGzip": 5399,
   "cloc": {
     "files": 3,
     "blank": 2,

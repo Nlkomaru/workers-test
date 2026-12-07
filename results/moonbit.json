@@ -1,22 +1,22 @@
 {
   "lang": "moonbit",
-  "measuredAt": "2026-12-07T07:47:01.923Z",
+  "measuredAt": "2026-12-07T08:00:25.353Z",
   "files": [
     {
-      "file": "e91fef742573c0d6ed1274f1d6ed947160d6b09b-hello.wasm",
+      "file": "7600af47edec0a83b4f1c911efb950b662b129d8-hello.wasm",
       "kind": "wasm",
-      "raw": 11838,
-      "gzip": 6672
+      "raw": 22697,
+      "gzip": 11464
     },
     {
       "file": "index.js",
       "kind": "js",
-      "raw": 741,
-      "gzip": 473
+      "raw": 1252,
+      "gzip": 696
     }
   ],
-  "wasmRaw": 11838,
-  "jsRaw": 741,
-  "totalRaw": 12579,
-  "totalGzip": 7145
+  "wasmRaw": 22697,
+  "jsRaw": 1252,
+  "totalRaw": 23949,
+  "totalGzip": 12160
 }

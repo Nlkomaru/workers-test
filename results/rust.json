@@ -1,24 +1,24 @@
 {
   "lang": "rust",
-  "measuredAt": "2026-12-07T07:48:39.485Z",
+  "measuredAt": "2026-12-07T08:01:02.522Z",
   "files": [
-    {
-      "file": "59838c039ac3876c89d2865fc7fa6db9ed6f5d06-index_bg.wasm",
-      "kind": "wasm",
-      "raw": 101219,
-      "gzip": 42197
-    },
     {
       "file": "index.js",
       "kind": "js",
-      "raw": 33729,
-      "gzip": 6699
+      "raw": 34182,
+      "gzip": 6825
+    },
+    {
+      "file": "c6ec2f69aeaaa848e7ab656cba9c083612e621bf-index_bg.wasm",
+      "kind": "wasm",
+      "raw": 300907,
+      "gzip": 126689
     }
   ],
-  "wasmRaw": 101219,
-  "jsRaw": 33729,
-  "totalRaw": 134948,
-  "totalGzip": 48896,
+  "wasmRaw": 300907,
+  "jsRaw": 34182,
+  "totalRaw": 335089,
+  "totalGzip": 133514,
   "cloc": {
     "files": 3,
     "blank": 4,

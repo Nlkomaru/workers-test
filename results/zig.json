@@ -1,22 +1,22 @@
 {
   "lang": "zig",
-  "measuredAt": "2026-12-07T07:55:36.477Z",
+  "measuredAt": "2026-12-07T08:00:48.964Z",
   "files": [
     {
-      "file": "3eaa238eb79ee6ce9ce8f1ce6e212f3c1f225178-worker.wasm",
+      "file": "923482d98515a46943305614bd88e411d0ababe6-worker.wasm",
       "kind": "wasm",
-      "raw": 7664,
-      "gzip": 3770
+      "raw": 15829,
+      "gzip": 7650
     },
     {
       "file": "index.js",
       "kind": "js",
       "raw": 94133,
-      "gzip": 18675
+      "gzip": 18678
     }
   ],
-  "wasmRaw": 7664,
+  "wasmRaw": 15829,
   "jsRaw": 94133,
-  "totalRaw": 101797,
-  "totalGzip": 22445
+  "totalRaw": 109962,
+  "totalGzip": 26328
 }

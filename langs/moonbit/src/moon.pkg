@@ -1,1 +1,7 @@
+import {
+  "moonbitlang/core/random",
+  "moonbitlang/core/string",
+  "moonbitlang/core/env",
+}
+
 pkgtype(kind: "foreign_library")

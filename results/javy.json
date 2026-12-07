@@ -1,0 +1,22 @@
+{
+  "lang": "javy",
+  "measuredAt": "2026-12-07T07:59:34.072Z",
+  "files": [
+    {
+      "file": "2fe49336ec297de52feef1f07a1f322eacb45581-main.wasm",
+      "kind": "wasm",
+      "raw": 1355368,
+      "gzip": 537394
+    },
+    {
+      "file": "index.js",
+      "kind": "js",
+      "raw": 3428,
+      "gzip": 1332
+    }
+  ],
+  "wasmRaw": 1355368,
+  "jsRaw": 3428,
+  "totalRaw": 1358796,
+  "totalGzip": 538726
+}

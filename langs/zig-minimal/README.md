@@ -6,19 +6,34 @@
 
 ## How it works
 
-`src/main.zig` exports `respond()`, which serializes `.{ .message = "hello world" }` with
-`std.json.Stringify.valueAlloc` into a 256-byte `FixedBufferAllocator` and returns the length. It
-also exports `body_ptr()`, which returns the address of the bytes. The wasm has no imports.
-`src/index.js` (copied to `dist/index.js`) does `import mod from "./hello.wasm"` and creates a
-`new WebAssembly.Instance(mod, {})`. On each request it calls `respond()`, decodes the bytes from
-`exports.memory`, and returns them with `content-type: application/json`.
+Implements SPEC.md (`/hello`, `/dice?sides=N`, `/time`, 404). It uses only the Zig standard library,
+with no SDK. The endpoint logic is in `src/app.zig`, an identical copy of the one in `zig`.
+
+| Job | Library |
+| --- | --- |
+| Routing | hand-written path compare (`std.mem.eql`) |
+| URL / query parsing | `std.Uri.parse` + `Component.toRawMaybeAlloc`, `std.mem.splitScalar` for `&`/`=`, `std.fmt.parseInt` |
+| JSON | `std.json.Stringify.valueAlloc` |
+| RNG | `std.Random.DefaultPrng`, seeded per request from the `env.random_get` import (`crypto.getRandomValues`) |
+| Time | the `env.now_ms` import (`Date.now()`) + `std.time.epoch` + `std.fmt.allocPrint` |
+
+Memory comes from a 16 KiB static `FixedBufferAllocator`, which is reset on each request.
+
+How the wasm and JS fit together (`src/main.zig` and `src/index.js`):
+
+- The glue does `import mod from "./hello.wasm"` and creates the instance lazily inside the first
+  `fetch`, because Workers forbid randomness and timers at global scope.
+- For each request, the glue writes `"<METHOD> <URL>"` into a 4 KiB wasm buffer (`input_ptr` / `input_cap`)
+  and calls `handle(len)`, which returns the status. Longer requests get a 404.
+- The glue then reads the body and content type back out of `exports.memory` (`body_ptr` / `body_len` /
+  `ctype_ptr` / `ctype_len`).
 
 ## wasm-opt
 
 It works with the same feature flags as `zig` (Zig emits bulk-memory etc. without a
-`target_features` section). Size: 5196 -> 4210 bytes.
+`target_features` section). Size: 14777 -> 12634 bytes.
 
 ## Caveats
 
-- Most of the wasm is the generic `std.Io.Writer` and allocator code that `valueAlloc` pulls in.
-  Writing into a fixed buffer with `std.json.Stringify.value` and no allocator would likely be smaller.
+- Most of the wasm is std code: the generic `std.Io.Writer` and formatting code that `valueAlloc` and
+  `allocPrint` pull in, plus `std.Uri`.
