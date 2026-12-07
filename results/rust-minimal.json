@@ -1,0 +1,22 @@
+{
+  "lang": "rust-minimal",
+  "measuredAt": "2026-12-07T07:45:01.506Z",
+  "files": [
+    {
+      "file": "a2e0948fac349feb99d4edbe432b76ed26e65997-hello.wasm",
+      "kind": "wasm",
+      "raw": 1240,
+      "gzip": 861
+    },
+    {
+      "file": "index.js",
+      "kind": "js",
+      "raw": 492,
+      "gzip": 338
+    }
+  ],
+  "wasmRaw": 1240,
+  "jsRaw": 492,
+  "totalRaw": 1732,
+  "totalGzip": 1199
+}

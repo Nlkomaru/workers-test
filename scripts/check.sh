@@ -6,7 +6,7 @@ lang="$1"; port="$2"
 root="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$root/langs/$lang"
 log="$(mktemp)"
-CF_SEND_TELEMETRY=false pnpm exec cf dev --port "$port" --ip 127.0.0.1 >"$log" 2>&1 &
+CF_SEND_TELEMETRY=false pnpm exec cf dev --port "$port" --ip 127.0.0.1 --inspector-port "$((port + 1000))" >"$log" 2>&1 &
 pid=$!
 trap 'kill $pid 2>/dev/null; pkill -P $pid 2>/dev/null; rm -f "$log"' EXIT
 for _ in $(seq 1 60); do

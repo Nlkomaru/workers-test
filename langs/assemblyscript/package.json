@@ -1,0 +1,13 @@
+{
+  "name": "hello-assemblyscript",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "./build.sh && cf build"
+  },
+  "devDependencies": {
+    "assemblyscript": "0.28.21",
+    "cf": "catalog:",
+    "wrangler": "catalog:"
+  }
+}
