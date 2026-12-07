@@ -2,9 +2,11 @@
   "name": "workers-wasm-size",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.26.0",
   "scripts": {
-    "measure": "node scripts/measure.mjs",
-    "report": "node scripts/report.mjs"
+    "bench": "bun scripts/bench.mjs",
+    "measure": "bun scripts/measure.mjs",
+    "report": "bun scripts/report.mjs"
   },
   "devDependencies": {
     "binaryen": "132.0.0",

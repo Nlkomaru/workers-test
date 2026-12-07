@@ -136,8 +136,10 @@ async function latency() {
 }
 
 const previous = existsSync(resultPath) ? JSON.parse(readFileSync(resultPath, "utf8")) : {};
-const compileResult = skipCompile ? previous.compile : compile();
+// Build once first so dependency downloads (crates, Go modules, Maven artifacts) are cached
+// and do not count toward the timed clean compile below.
 run("pnpm", ["run", "build"], { cwd: langDir, stdio: ["ignore", "ignore", "inherit"] });
+const compileResult = skipCompile ? previous.compile : compile();
 run("node", ["scripts/measure.mjs", lang], { stdio: ["ignore", "ignore", "inherit"] });
 const sized = JSON.parse(readFileSync(resultPath, "utf8"));
 const { check, latency: lat } = await latency();

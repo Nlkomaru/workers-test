@@ -11,12 +11,13 @@ const rows = readdirSync(dir)
   .sort((a, b) => a.totalGzip - b.totalGzip);
 
 const kb = (n) => (n / 1024).toFixed(1);
+const num = (n, digits = 1) => (typeof n === "number" ? n.toFixed(digits) : "—");
 const table = [
-  "| Variant | gzip total (KiB) | raw total (KiB) | wasm (KiB) | JS (KiB) |",
-  "| --- | ---: | ---: | ---: | ---: |",
+  "| Variant | gzip (KiB) | raw (KiB) | wasm (KiB) | JS (KiB) | cloc | compile (s) | first (ms) | p50 (ms) | check |",
+  "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :---: |",
   ...rows.map(
     (r) =>
-      `| [${r.lang}](langs/${r.lang}/) | ${kb(r.totalGzip)} | ${kb(r.totalRaw)} | ${kb(r.wasmRaw)} | ${kb(r.jsRaw)} |`,
+      `| [${r.lang}](langs/${r.lang}/) | ${kb(r.totalGzip)} | ${kb(r.totalRaw)} | ${kb(r.wasmRaw)} | ${kb(r.jsRaw)} | ${r.cloc?.code ?? "—"} | ${num(r.compile?.seconds)} | ${num(r.latency?.firstMs)} | ${num(r.latency?.p50Ms, 2)} | ${r.check ?? "—"} |`,
   ),
 ].join("\n");
 
