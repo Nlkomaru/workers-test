@@ -1,0 +1,14 @@
+{
+  "name": "workers-wasm-size",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "measure": "node scripts/measure.mjs",
+    "report": "node scripts/report.mjs"
+  },
+  "devDependencies": {
+    "binaryen": "132.0.0",
+    "cf": "catalog:",
+    "wrangler": "catalog:"
+  }
+}

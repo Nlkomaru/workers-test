@@ -1,0 +1,10 @@
+packages:
+  - "langs/*"
+
+catalog:
+  cf: 1.0.0-rc.7
+  wrangler: 4.171.0
+
+allowBuilds:
+  esbuild: true
+  workerd: true
