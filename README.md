@@ -1,9 +1,13 @@
 # workers-test: Wasm bundle size on Cloudflare Workers
 
 Each variant under `langs/` is a Cloudflare Worker that answers every request with
-`{"message":"hello world"}` (`content-type: application/json`). The JSON is built inside
-WebAssembly with the language's standard (or most common) serializer. The JS glue only
-moves bytes between the request, the wasm module and the response.
+the endpoints in [SPEC.md](SPEC.md) (`/hello`, `/dice?sides=N`, `/time`). Routing, query parsing,
+JSON, random numbers and time formatting run inside WebAssembly with the language's standard (or
+most common) libraries. The JS glue only moves the URL in and the status, content type and body out.
+
+Live: <https://multi-lang.nikomaru.workers.dev> serves the docs (charts) and every variant under
+`/lang/<variant>/hello`, `/lang/<variant>/dice?sides=N` and `/lang/<variant>/time` (see [SPEC.md](SPEC.md)).
+All variants ship in one Worker (`deploy/`) and are imported lazily; sizes below are still measured per variant.
 
 ## Results
 
@@ -49,6 +53,8 @@ compressed with gzip level 9. Compile time and latency come from the `bench` wor
 - `scripts/bench.mjs <variant> <port>`: compile time, size, cloc, latency and a response check, merged into `results/<variant>.json`.
 - `scripts/check.sh <variant> <port>`: response check only.
 - `scripts/report.mjs`: regenerates the table above.
+- `deploy/`: the combined `multi-lang` Worker (docs as static assets + a router over every `langs/*/dist`).
+- `docs/`: the docs site (fumadocs + TanStack Start), with charts built from `results/*.json`.
 
 ```sh
 pnpm install

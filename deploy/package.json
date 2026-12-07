@@ -1,0 +1,14 @@
+{
+  "name": "multi-lang",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-variants": "bun scripts/prepare-variants.mjs",
+    "build": "bun scripts/prepare-variants.mjs && cf build",
+    "deploy": "bun scripts/prepare-variants.mjs && cf deploy"
+  },
+  "devDependencies": {
+    "cf": "catalog:",
+    "wrangler": "catalog:"
+  }
+}
