@@ -3,6 +3,7 @@
     "pages": [
         "---[ChartBar]ベンチマーク---",
         "index",
+        "endpoints",
         "---[FlaskConical]計測---",
         "methodology"
     ]

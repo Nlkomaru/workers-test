@@ -1,0 +1,10 @@
+---
+title: エンドポイント一覧
+description: 各 variant のソースと、本番 Worker で実際に呼び出せるエンドポイント
+---
+
+すべての variant は `multi-lang` という 1 つの Worker にまとめてデプロイしてあります。
+`/lang/<variant>/*` へのリクエストは、その variant の wasm を初回アクセス時に読み込んで処理します。
+`/lang` は variant の一覧を JSON で返します。
+
+<EndpointTable />

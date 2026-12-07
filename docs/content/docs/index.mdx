@@ -1,12 +1,13 @@
 ---
 title: 結果
-description: Cloudflare Workers の hello world を各言語から wasm にしたときのバンドルサイズの比較
+description: 同じ仕様の Cloudflare Worker を各言語から wasm にしたときのバンドルサイズの比較
 ---
 
-同じ hello world の Worker を言語ごとに wasm へコンパイルし、Cloudflare Workers にアップロードするバンドルの大きさを比べています。
+同じ仕様の Worker を言語ごとに wasm へコンパイルし、Cloudflare Workers にアップロードするバンドルの大きさを比べています。
 
-各 Worker は `{"message":"hello world"}` を `content-type: application/json` で返します。
-JSON は wasm の中で、その言語の標準的なシリアライザを使って組み立てます。
+各 Worker は `/hello` (JSON)、`/dice?sides=N` (JSON の乱数)、`/time` (text の UTC 時刻) の 3 つのエンドポイントを持ちます。
+ルーティング、クエリの解析、JSON、乱数、時刻の整形は wasm の中で、その言語の標準的なライブラリを使って行います。
+すべての variant は 1 つの Worker にまとめてデプロイしてあり、[エンドポイント一覧](/endpoints) から実際に呼び出せます。
 計測方法の詳細は [計測方法](/methodology) を参照してください。
 
 ## バンドルサイズ
@@ -18,7 +19,7 @@ JSON は wasm の中で、その言語の標準的なシリアライザを使っ
 
 ## コンパイル時間とレイテンシ
 
-コンパイル時間はクリーンビルドの所要時間、レイテンシはローカルの `cf dev` (workerd) で計測した値です。
+コンパイル時間はクリーンビルドの所要時間、レイテンシは GitHub Actions 上のローカルの `cf dev` (workerd) で `/hello` を計測した値です。
 
 <TimingCharts />
 

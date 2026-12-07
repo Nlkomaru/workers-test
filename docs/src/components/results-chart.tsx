@@ -240,6 +240,9 @@ const columns: Column[] = [
     { key: "measuredAt", label: "計測日時 (UTC)", value: (r) => r.measuredAt },
 ];
 
+// 横スクロールしても variant 名の列だけは左端に残す (背景を塗らないと後ろの列が透けて見える)
+export const stickyCell = "sticky left-0 z-10 bg-fd-background";
+
 function display(column: Column, value: number | string | undefined) {
     if (value === undefined || value === null) return MISSING;
     if (column.key === "measuredAt" && typeof value === "string") {
@@ -273,7 +276,9 @@ export function ResultsTable({ results = defaultResults }: { results?: Variant[]
                                 <th
                                     key={c.key}
                                     aria-sort={isSorted ? (sort.desc ? "descending" : "ascending") : "none"}
-                                    className={`whitespace-nowrap ${c.numeric ? "text-right" : ""}`}
+                                    className={`whitespace-nowrap ${c.numeric ? "text-right" : ""} ${
+                                        c.key === "variant" ? stickyCell : ""
+                                    }`}
                                 >
                                     <button
                                         type="button"
@@ -297,7 +302,7 @@ export function ResultsTable({ results = defaultResults }: { results?: Variant[]
                                 <td
                                     key={c.key}
                                     className={`whitespace-nowrap ${c.numeric ? "text-right tabular-nums" : ""} ${
-                                        c.key === "variant" ? "font-mono" : ""
+                                        c.key === "variant" ? `font-mono ${stickyCell}` : ""
                                     }`}
                                 >
                                     {display(c, c.value(r))}

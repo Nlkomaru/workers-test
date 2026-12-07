@@ -5,9 +5,18 @@ description: バンドルサイズ、コード行数、コンパイル時間、�
 
 ## 対象の Worker
 
-`langs/<variant>/` の各 Worker は、すべてのリクエストに `{"message":"hello world"}` を `content-type: application/json` で返します。
-JSON の文字列は wasm の中で、その言語の標準ライブラリ (または事実上の標準) のシリアライザで組み立てます。
-JS 側は wasm を呼び出してレスポンスを返すだけの薄いグルーです。
+`langs/<variant>/` の各 Worker は、リポジトリの `SPEC.md` にある 3 つのエンドポイントを実装します。
+
+| リクエスト | レスポンス |
+|------|----------|
+| `GET /hello` | `{"message":"hello world"}` (`application/json`) |
+| `GET /dice?sides=N` | `{"sides":N,"value":V}` (`application/json`)。`sides` の既定値は 6、範囲は 1〜1000000。不正な値なら 400 と `{"error":"..."}` |
+| `GET /time` | `2026-12-07T08:27:44.825Z` 形式の UTC 時刻 (`text/plain`) |
+| それ以外 | 404 |
+
+ルーティング、クエリの解析、JSON、乱数、時刻の整形は wasm の中で、その言語の標準ライブラリ (または事実上の標準) を使って行います。
+乱数のエントロピーと時刻はホスト (`crypto.getRandomValues` と `Date.now()`) から受け取ります。
+JS 側は URL を渡してステータス、content-type、本文を受け取るだけの薄いグルーです。
 
 同じ言語でも構成の違うもの (`rust` と `rust-minimal` など) は別の variant として計測します。
 
@@ -23,8 +32,8 @@ JS 側は wasm を呼び出してレスポンスを返すだけの薄いグル�
 | バンドルサイズ | `cf build` が出力したアップロード用のバンドル (`.cloudflare/output/v1/workers/default/bundle`) の各ファイルを、そのままのサイズ (raw) と gzip (level 9) 後のサイズで合計する (`scripts/measure.mjs`) |
 | コード行数 | variant のソースファイル (生成物を除く) を `cloc` で数えたコード行数 |
 | コンパイル時間 | ソースを空のディレクトリにコピーしてからビルドを実行した時間。ツールチェーンのキャッシュは温まった状態 |
-| レイテンシ | ローカルの `cf dev` (workerd) に対する初回リクエストと、その後の連続リクエストの p50 / p95 / 平均 |
-| check | 初回リクエストの本文と `content-type` が期待どおりかどうか |
+| レイテンシ | ローカルの `cf dev` (workerd) で `/hello` に送った初回リクエストと、その後の連続リクエストの p50 / p95 / 平均 |
+| check | `scripts/check-spec.mjs` が 3 つのエンドポイントと 404 を仕様どおりか検証した結果 |
 
 結果は `results/<variant>.json` に保存され、このサイトはビルド時にそれらをすべて読み込んで表示します。
-コンパイル時間とレイテンシは計測したマシンに依存するため、同じ条件で計測した値どうしでだけ比べてください。
+計測は GitHub Actions の matrix (variant ごとに 1 ジョブ、`ubuntu-24.04`) で行います。コンパイル時間とレイテンシはランナーに依存するため、同じ実行で計測した値どうしでだけ比べてください。
