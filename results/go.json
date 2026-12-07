@@ -1,22 +1,22 @@
 {
   "lang": "go",
-  "measuredAt": "2026-12-07T07:52:30.746Z",
+  "measuredAt": "2026-12-07T08:02:36.036Z",
   "files": [
     {
-      "file": "0eafc5acada576ac242ea379b0ebe4a2e4263835-app.wasm",
+      "file": "055544a1d4e258346b89cf68acea08be783298ef-app.wasm",
       "kind": "wasm",
-      "raw": 6513969,
-      "gzip": 1944328
+      "raw": 6676172,
+      "gzip": 1992207
     },
     {
       "file": "index.js",
       "kind": "js",
       "raw": 22754,
-      "gzip": 4930
+      "gzip": 4933
     }
   ],
-  "wasmRaw": 6513969,
+  "wasmRaw": 6676172,
   "jsRaw": 22754,
-  "totalRaw": 6536723,
-  "totalGzip": 1949258
+  "totalRaw": 6698926,
+  "totalGzip": 1997140
 }
