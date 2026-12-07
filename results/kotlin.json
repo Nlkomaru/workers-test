@@ -1,13 +1,7 @@
 {
   "lang": "kotlin",
-  "measuredAt": "2026-12-07T07:54:32.023Z",
+  "measuredAt": "2026-12-07T08:04:34.166Z",
   "files": [
-    {
-      "file": "a053f187fd0bd2831b021fafcc9641f0c72c6af8-hello.wasm",
-      "kind": "wasm",
-      "raw": 81272,
-      "gzip": 29338
-    },
     {
       "file": "b1b186890a1cb1068a0aeaf17bfd36184c41b463-js-string-helper.wasm",
       "kind": "wasm",
@@ -15,14 +9,20 @@
       "gzip": 71
     },
     {
+      "file": "fa35df476a04c126a0213b125c485a6a750e081d-hello.wasm",
+      "kind": "wasm",
+      "raw": 151034,
+      "gzip": 56882
+    },
+    {
       "file": "index.js",
       "kind": "js",
-      "raw": 8065,
-      "gzip": 2345
+      "raw": 10577,
+      "gzip": 2833
     }
   ],
-  "wasmRaw": 81323,
-  "jsRaw": 8065,
-  "totalRaw": 89388,
-  "totalGzip": 31754
+  "wasmRaw": 151085,
+  "jsRaw": 10577,
+  "totalRaw": 161662,
+  "totalGzip": 59786
 }

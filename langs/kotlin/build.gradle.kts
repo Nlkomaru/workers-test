@@ -16,6 +16,7 @@ kotlin {
     sourceSets {
         wasmJsMain.dependencies {
             implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
+            implementation("io.ktor:ktor-http:3.6.2")
         }
     }
 }
