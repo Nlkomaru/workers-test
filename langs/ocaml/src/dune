@@ -1,6 +1,0 @@
-(executable
- (name hello)
- (modes wasm)
- (libraries js_of_ocaml yojson uri unix)
- (wasm_of_ocaml
-  (wasm_files bigstringaf_stubs.wat)))
