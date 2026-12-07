@@ -1,24 +1,24 @@
 {
   "lang": "lean",
-  "measuredAt": "2026-12-07T08:40:29.407Z",
+  "measuredAt": "2026-12-07T08:41:06.299Z",
   "files": [
     {
-      "file": "34e90822b2026189747e607d0d514c75f53a7505-program.wasm",
+      "file": "a221dfdc85b3c07ac58e84485c649e67cb84bbb4-program.wasm",
       "kind": "wasm",
-      "raw": 884237,
-      "gzip": 216106
+      "raw": 879217,
+      "gzip": 215299
     },
     {
-      "file": "worker.js",
+      "file": "index.js",
       "kind": "js",
-      "raw": 75681,
-      "gzip": 19655
+      "raw": 75680,
+      "gzip": 19656
     }
   ],
-  "wasmRaw": 884237,
-  "jsRaw": 75681,
-  "totalRaw": 959918,
-  "totalGzip": 235761,
+  "wasmRaw": 879217,
+  "jsRaw": 75680,
+  "totalRaw": 954897,
+  "totalGzip": 234955,
   "cloc": {
     "files": 5,
     "blank": 12,
@@ -52,13 +52,13 @@
     }
   },
   "compile": {
-    "seconds": 33.08
+    "seconds": 30.24
   },
   "latency": {
-    "firstMs": 32.334,
-    "p50Ms": 2.821,
-    "p95Ms": 14.291,
-    "meanMs": 5.849,
+    "firstMs": 24.14,
+    "p50Ms": 2.237,
+    "p95Ms": 3.693,
+    "meanMs": 2.511,
     "samples": 200
   },
   "check": "ok"
