@@ -6,6 +6,7 @@
     "build": "./build.sh && cf build"
   },
   "devDependencies": {
+    "@gmitch215/bytebox": "1.0.4",
     "cf": "catalog:",
     "wrangler": "catalog:"
   }

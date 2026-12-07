@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install the pinned JDK and Gradle (from ./mise.toml). No-op when already installed.
-# TeaVM itself is fetched by Gradle (plugin org.teavm 0.17.1) on first build.
+# bytebox and TeaVM are fetched by Gradle (plugin dev.gmitch215.bytebox 1.0.4) on first build.
 set -euo pipefail
 cd "$(dirname "$0")"
 mise trust --quiet mise.toml

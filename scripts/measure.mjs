@@ -24,7 +24,7 @@ const files = walk(bundle).map((p) => {
   const buf = readFileSync(p);
   return {
     file: relative(bundle, p),
-    kind: p.endsWith(".wasm") ? "wasm" : p.match(/\.m?js$/) ? "js" : "other",
+    kind: /\.(wasm|bin)$/.test(p) ? "wasm" : p.match(/\.m?js$/) ? "js" : "other",
     raw: buf.length,
     gzip: gzipSync(buf, { level: 9 }).length,
   };

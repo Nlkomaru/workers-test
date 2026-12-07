@@ -1,27 +1,18 @@
 plugins {
-    java
-    id("org.teavm") version "0.17.1"
+    // bytebox applies `java` and TeaVM 0.15.0 (org.teavm) itself and adds bytebox-core.
+    id("dev.gmitch215.bytebox") version "1.0.4"
 }
 
 repositories { mavenCentral() }
 
-tasks.withType<JavaCompile> { options.release = 25 }
+// TeaVM 0.15.0 (pinned by bytebox) reads class files up to Java 21.
+tasks.withType<JavaCompile> { options.release = 21 }
 
-dependencies {
-    implementation(teavm.libs.jsoApis)
-}
+bytebox {
+    handlerClass = "hello.HelloWorker"
 
-
-teavm {
-    wasmGC {
-        mainClass = "hello.Main"
-        outputDir = file("build/teavm")
-        targetFileName = "hello.wasm"
-        obfuscated = true
-        strict = false
-        debugInformation = false
-        sourceMap = false
-        copyRuntime = true
-        optimization = org.teavm.gradle.api.OptimizationLevel.AGGRESSIVE
+    wrangler {
+        name = "hello-java"
+        compatibilityDate = "2026-12-01"
     }
 }
