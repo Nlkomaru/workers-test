@@ -16,12 +16,16 @@ export default defineConfig({
       runWorkerFirst: ["/lang", "/lang/*"],
     },
     // x402 settings, validated against .env.schema by varlock.
-    // X402_PAY_TO is left unbound when empty, which turns payments off.
+    // A pay-to address left empty is not bound, which skips its networks.
     env: {
-      X402_PAY_TO: ENV.X402_PAY_TO && bindings.text(ENV.X402_PAY_TO),
-      X402_NETWORK: bindings.text(ENV.X402_NETWORK),
+      X402_EVM_PAY_TO: ENV.X402_EVM_PAY_TO && bindings.text(ENV.X402_EVM_PAY_TO),
+      X402_SOLANA_PAY_TO: ENV.X402_SOLANA_PAY_TO && bindings.text(ENV.X402_SOLANA_PAY_TO),
+      X402_NETWORKS: bindings.text(ENV.X402_NETWORKS),
       X402_FACILITATOR_URL: bindings.text(ENV.X402_FACILITATOR_URL),
       X402_DICE_PRICE: bindings.text(ENV.X402_DICE_PRICE),
+      // Values are uploaded by scripts/deploy.mjs with --secrets-file.
+      PAYAI_API_KEY_ID: ENV.PAYAI_API_KEY_ID && bindings.secret(),
+      PAYAI_API_KEY_SECRET: ENV.PAYAI_API_KEY_SECRET && bindings.secret(),
     },
   },
 });

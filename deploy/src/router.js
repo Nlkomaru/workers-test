@@ -1,5 +1,7 @@
+import { createPayAIAuthHeaders } from "@payai/facilitator";
 import { HTTPFacilitatorClient } from "@x402/core/server";
 import { ExactEvmScheme } from "@x402/evm/exact/server";
+import { ExactSvmScheme } from "@x402/svm/exact/server";
 import { paymentMiddleware, x402ResourceServer } from "@x402/hono";
 import { Hono } from "hono";
 import { variants } from "./variants.gen.js";
@@ -38,27 +40,45 @@ async function route(request, env, ctx) {
 }
 
 // Built on the first /dice request, since env is only available per request.
-// null means payments are off (X402_PAY_TO is unset). The X402_* values are
-// declared and validated in .env.schema, then bound in cloudflare.config.ts.
+// null means payments are off (no network has a pay-to address). The X402_*
+// values are declared and validated in .env.schema, then bound in
+// cloudflare.config.ts.
 let payment;
+
+/** Receiving address and server scheme for a CAIP-2 network family. */
+const FAMILIES = {
+  eip155: { payTo: (env) => env.X402_EVM_PAY_TO, scheme: () => new ExactEvmScheme() },
+  solana: { payTo: (env) => env.X402_SOLANA_PAY_TO, scheme: () => new ExactSvmScheme() },
+};
 
 /** x402 middleware for /lang/<variant>/dice, configured from env. */
 function x402(env) {
   if (payment !== undefined) return payment;
-  if (!env.X402_PAY_TO) return (payment = null);
 
-  const network = env.X402_NETWORK;
-  const facilitator = new HTTPFacilitatorClient({ url: env.X402_FACILITATOR_URL });
-  const server = new x402ResourceServer(facilitator).register(network, new ExactEvmScheme());
+  // One payment option per network with a pay-to address, in X402_NETWORKS order.
+  const accepts = env.X402_NETWORKS.split(",").flatMap((network) => {
+    const family = FAMILIES[network.split(":")[0]];
+    if (!family) throw new Error(`unsupported x402 network: ${network}`);
+    const payTo = family.payTo(env);
+    return payTo ? [{ scheme: "exact", network, payTo, price: env.X402_DICE_PRICE }] : [];
+  });
+  if (accepts.length === 0) return (payment = null);
+
+  const facilitator = new HTTPFacilitatorClient({
+    url: env.X402_FACILITATOR_URL,
+    // PayAI API key, when set: a short-lived Ed25519 JWT on each facilitator call.
+    createAuthHeaders:
+      env.PAYAI_API_KEY_ID && env.PAYAI_API_KEY_SECRET
+        ? createPayAIAuthHeaders(env.PAYAI_API_KEY_ID, env.PAYAI_API_KEY_SECRET)
+        : undefined,
+  });
+  const server = new x402ResourceServer(facilitator);
+  for (const { network } of accepts) server.register(network, FAMILIES[network.split(":")[0]].scheme());
+
   payment = paymentMiddleware(
     {
       "GET /lang/:name/dice": {
-        accepts: {
-          scheme: "exact",
-          network,
-          payTo: env.X402_PAY_TO,
-          price: env.X402_DICE_PRICE,
-        },
+        accepts,
         description: "Roll a die in a WebAssembly language variant",
         mimeType: "application/json",
       },
