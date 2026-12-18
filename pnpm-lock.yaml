@@ -222,12 +222,18 @@ importers:
         specifier: 4.13.27
         version: 4.13.27
     devDependencies:
+      '@x402/fetch':
+        specifier: 2.34.0
+        version: 2.34.0
       cf:
         specifier: 'catalog:'
         version: 1.0.0-rc.7(@types/node@18.19.130)
       varlock:
         specifier: 1.26.0
         version: 1.26.0
+      viem:
+        specifier: 2.58.13
+        version: 2.58.13(zod@4.6.6)
       wrangler:
         specifier: 'catalog:'
         version: 4.171.0(@types/node@18.19.130)
@@ -949,6 +955,9 @@ packages:
 
   '@x402/extensions@2.34.0':
     resolution: {integrity: sha512-pNRYp9BYZtYblXpFKPRdk3K4zV3joNT/4wI2XVSvJsa+eVv9TXtMw7+WwK6Pk1IeqYx10QqxHn41B3xfu72Czg==}
+
+  '@x402/fetch@2.34.0':
+    resolution: {integrity: sha512-K1aChKjKssj8Zhv3LqH7sER2BiYScHecd3qrSROEO5bXBWPO1566vGc585n6Q+G/nvXhuqI2GgVkAuA3onhUkQ==}
 
   '@x402/hono@2.34.0':
     resolution: {integrity: sha512-XwWB37MFEy1darVsaTNe/mXmKHFJKOv9sLxlVCpN00NoLTh7/EzPFN+hQGNsThRZWZDhmomWWpdIRCTK1gUYAg==}
@@ -1778,6 +1787,10 @@ snapshots:
       - mppx
       - typescript
       - utf-8-validate
+
+  '@x402/fetch@2.34.0':
+    dependencies:
+      '@x402/core': 2.34.0
 
   '@x402/hono@2.34.0(hono@4.13.27)':
     dependencies:

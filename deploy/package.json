@@ -5,11 +5,14 @@
   "scripts": {
     "prepare-variants": "bun scripts/prepare-variants.mjs",
     "build": "bun scripts/prepare-variants.mjs && cf build",
-    "deploy": "bun scripts/prepare-variants.mjs && cf deploy"
+    "deploy": "bun scripts/prepare-variants.mjs && cf deploy",
+    "pay": "bun scripts/pay.mjs"
   },
   "devDependencies": {
+    "@x402/fetch": "2.34.0",
     "cf": "catalog:",
     "varlock": "1.26.0",
+    "viem": "2.58.13",
     "wrangler": "catalog:"
   },
   "dependencies": {
