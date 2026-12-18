@@ -180,7 +180,11 @@ jobs:
           shared-keys: |
             CLOUDFLARE_API_TOKEN
             CLOUDFLARE_ACCOUNT_ID
+            X402_PAY_to
 
       - name: Deploy
         working-directory: deploy
+        env:
+          # Validated against deploy/.env.schema by varlock.
+          X402_PAY_TO: ${{ env.X402_PAY_to }}
         run: pnpm run deploy

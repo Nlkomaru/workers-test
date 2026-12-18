@@ -9,6 +9,13 @@
   },
   "devDependencies": {
     "cf": "catalog:",
+    "varlock": "1.26.0",
     "wrangler": "catalog:"
+  },
+  "dependencies": {
+    "@x402/core": "2.34.0",
+    "@x402/evm": "2.34.0",
+    "@x402/hono": "2.34.0",
+    "hono": "4.13.27"
   }
 }
