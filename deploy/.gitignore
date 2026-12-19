@@ -1,1 +1,3 @@
 src/variants.gen.js
+.env.local
+.env.*.local

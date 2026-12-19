@@ -180,7 +180,14 @@ jobs:
           shared-keys: |
             CLOUDFLARE_API_TOKEN
             CLOUDFLARE_ACCOUNT_ID
+          # Only these; x402 settings come from varlock, which reads Parameter
+          # Store itself (deploy/.env.production) with the AWS credentials set here.
+          keys: |
+            CLOUDFLARE_API_TOKEN
+            CLOUDFLARE_ACCOUNT_ID
 
       - name: Deploy
         working-directory: deploy
+        env:
+          APP_ENV: production
         run: pnpm run deploy
