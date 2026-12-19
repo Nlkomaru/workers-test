@@ -1,9 +1,9 @@
 {
   "lang": "csharp",
-  "measuredAt": "2026-12-07T09:02:54.519Z",
+  "measuredAt": "2026-12-19T11:54:58.598Z",
   "files": [
     {
-      "file": "04776da9ecd989d1b9056546bf84612f47678cfe-app.wasm",
+      "file": "aa1b265248c08fb9f5aa6f19fe213dd4ee28f5a8-app.wasm",
       "kind": "wasm",
       "raw": 2392363,
       "gzip": 877614
@@ -12,13 +12,13 @@
       "file": "index.js",
       "kind": "js",
       "raw": 15524,
-      "gzip": 4025
+      "gzip": 4023
     }
   ],
   "wasmRaw": 2392363,
   "jsRaw": 15524,
   "totalRaw": 2407887,
-  "totalGzip": 881639,
+  "totalGzip": 881637,
   "cloc": {
     "files": 5,
     "blank": 19,
@@ -52,13 +52,13 @@
     }
   },
   "compile": {
-    "seconds": 52.6
+    "seconds": 50.65
   },
   "latency": {
-    "firstMs": 56.557,
-    "p50Ms": 2.675,
-    "p95Ms": 5.713,
-    "meanMs": 3.134,
+    "firstMs": 57.133,
+    "p50Ms": 2.296,
+    "p95Ms": 3.636,
+    "meanMs": 2.489,
     "samples": 200
   },
   "check": "ok"

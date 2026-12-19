@@ -1,6 +1,6 @@
 {
   "lang": "tinygo",
-  "measuredAt": "2026-12-07T09:02:34.621Z",
+  "measuredAt": "2026-12-19T11:55:23.037Z",
   "files": [
     {
       "file": "640a63041354bd2a8edebde0f05ebae907c18629-app.wasm",
@@ -46,13 +46,13 @@
     }
   },
   "compile": {
-    "seconds": 37.67
+    "seconds": 51.92
   },
   "latency": {
-    "firstMs": 26.487,
-    "p50Ms": 3.897,
-    "p95Ms": 6.917,
-    "meanMs": 4.256,
+    "firstMs": 34.125,
+    "p50Ms": 6.381,
+    "p95Ms": 10.142,
+    "meanMs": 6.97,
     "samples": 200
   },
   "check": "ok"

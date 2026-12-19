@@ -1,6 +1,6 @@
 {
   "lang": "lean",
-  "measuredAt": "2026-12-07T09:02:43.359Z",
+  "measuredAt": "2026-12-19T11:54:53.989Z",
   "files": [
     {
       "file": "34e90822b2026189747e607d0d514c75f53a7505-program.wasm",
@@ -52,13 +52,13 @@
     }
   },
   "compile": {
-    "seconds": 40.04
+    "seconds": 32.13
   },
   "latency": {
-    "firstMs": 25.974,
-    "p50Ms": 3.056,
-    "p95Ms": 5.334,
-    "meanMs": 3.362,
+    "firstMs": 549.375,
+    "p50Ms": 2.19,
+    "p95Ms": 4.67,
+    "meanMs": 6.565,
     "samples": 200
   },
   "check": "ok"

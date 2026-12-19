@@ -1,18 +1,18 @@
 {
   "lang": "kotlin",
-  "measuredAt": "2026-12-07T09:03:28.578Z",
+  "measuredAt": "2026-12-19T11:54:53.544Z",
   "files": [
+    {
+      "file": "2ec4b2d40c1c507c169a1d2b2034c50c28654592-hello.wasm",
+      "kind": "wasm",
+      "raw": 815621,
+      "gzip": 303710
+    },
     {
       "file": "b1b186890a1cb1068a0aeaf17bfd36184c41b463-js-string-helper-0.wasm",
       "kind": "wasm",
       "raw": 51,
       "gzip": 71
-    },
-    {
-      "file": "b4284aaeba635015d9fcba4589d4f7427da6297d-hello.wasm",
-      "kind": "wasm",
-      "raw": 815621,
-      "gzip": 303714
     },
     {
       "file": "e7ea2cc1d094d233763866a8f30138e668d96b20-js-string-helper-1.wasm",
@@ -30,7 +30,7 @@
   "wasmRaw": 815725,
   "jsRaw": 469983,
   "totalRaw": 1285708,
-  "totalGzip": 372936,
+  "totalGzip": 372932,
   "cloc": {
     "files": 10,
     "blank": 39,
@@ -76,13 +76,13 @@
     }
   },
   "compile": {
-    "seconds": 53.41
+    "seconds": 33.34
   },
   "latency": {
-    "firstMs": 54.912,
-    "p50Ms": 3.121,
-    "p95Ms": 4.925,
-    "meanMs": 3.442,
+    "firstMs": 35.699,
+    "p50Ms": 2.283,
+    "p95Ms": 3.524,
+    "meanMs": 2.419,
     "samples": 200
   },
   "check": "ok"

@@ -1,24 +1,24 @@
 {
   "lang": "java",
-  "measuredAt": "2026-12-07T09:02:22.182Z",
+  "measuredAt": "2026-12-19T11:54:56.974Z",
   "files": [
     {
-      "file": "37f184e3a644b6a3a974d7ac8edc13b5dd4ce12f-app.bin",
+      "file": "7425817103e2d1e720b764e62e56cb876e2b924a-app.bin",
       "kind": "wasm",
       "raw": 491493,
-      "gzip": 156038
+      "gzip": 156042
     },
     {
       "file": "index.js",
       "kind": "js",
       "raw": 42330,
-      "gzip": 11280
+      "gzip": 11281
     }
   ],
   "wasmRaw": 491493,
   "jsRaw": 42330,
   "totalRaw": 533823,
-  "totalGzip": 167318,
+  "totalGzip": 167323,
   "cloc": {
     "files": 6,
     "blank": 14,
@@ -52,13 +52,13 @@
     }
   },
   "compile": {
-    "seconds": 27.83
+    "seconds": 32.4
   },
   "latency": {
-    "firstMs": 16.622,
-    "p50Ms": 2.491,
-    "p95Ms": 5.642,
-    "meanMs": 3.115,
+    "firstMs": 21.476,
+    "p50Ms": 3.071,
+    "p95Ms": 4.748,
+    "meanMs": 3.279,
     "samples": 200
   },
   "check": "ok"

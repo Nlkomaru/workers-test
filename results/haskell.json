@@ -1,24 +1,24 @@
 {
   "lang": "haskell",
-  "measuredAt": "2026-12-07T09:08:55.594Z",
+  "measuredAt": "2026-12-19T12:03:19.020Z",
   "files": [
     {
-      "file": "f97701e0229faf0257fc762b1a8279d414cdf1de-hello.wasm",
+      "file": "0ed7bcf2ad5b23893a6e7e6b5adcdb6e587ef641-hello.wasm",
       "kind": "wasm",
-      "raw": 1457538,
-      "gzip": 588441
+      "raw": 1457537,
+      "gzip": 588494
     },
     {
       "file": "index.js",
       "kind": "js",
       "raw": 27290,
-      "gzip": 5791
+      "gzip": 5786
     }
   ],
-  "wasmRaw": 1457538,
+  "wasmRaw": 1457537,
   "jsRaw": 27290,
-  "totalRaw": 1484828,
-  "totalGzip": 594232,
+  "totalRaw": 1484827,
+  "totalGzip": 594280,
   "cloc": {
     "files": 5,
     "blank": 11,
@@ -52,13 +52,13 @@
     }
   },
   "compile": {
-    "seconds": 19.36
+    "seconds": 25.51
   },
   "latency": {
-    "firstMs": 28.515,
-    "p50Ms": 2.253,
-    "p95Ms": 3.147,
-    "meanMs": 2.348,
+    "firstMs": 34.46,
+    "p50Ms": 2.769,
+    "p95Ms": 3.871,
+    "meanMs": 2.906,
     "samples": 200
   },
   "check": "ok"
